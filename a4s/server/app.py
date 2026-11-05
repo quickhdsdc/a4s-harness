@@ -82,6 +82,12 @@ def build_app(endpoint: Optional[str] = None, origins: Optional[Sequence[str]] =
     app.include_router(live_monitor_routes.router)
     from . import production_routes
     app.include_router(production_routes.router)
+    from . import workstation_routes
+    app.include_router(workstation_routes.router)
+    from . import workstation_data_routes
+    app.include_router(workstation_data_routes.router)
+    from . import workstation_mes_routes
+    app.include_router(workstation_mes_routes.router)
     app.add_event_handler('shutdown', live_monitor_routes.service.close)
     from . import demo_session
     app.add_event_handler('startup', demo_session.reset)

@@ -1,12 +1,15 @@
 <template>
-  <div class="application-shell" :class="{'industrial-mode': activeWorkspace === 'recovery'}">
+  <div class="application-shell" :class="{'industrial-mode': activeWorkspace === 'recovery', 'workstation-mode':activeWorkspace==='workstation'}">
     <nav class="workspace-navigation">
       <strong>A4S <small>CONSOLE</small></strong>
-      <button :class="{ selected: activeWorkspace === 'recovery' }" @click="activeWorkspace = 'recovery'">Operations</button>
-      <button :class="{ selected: activeWorkspace === 'floor' }" @click="activeWorkspace = 'floor'">Shop floor & AAS</button>
-      <a v-if="environmentStore.mesUiUrl" :href="environmentStore.mesUiUrl" target="_blank" rel="noopener noreferrer" style="margin-left:auto;color:inherit">OpenMES ?</a>
+      <button :class="{ selected: activeWorkspace === 'workstation' }" @click="selectWorkspace('workstation')">{{ wt('workstation') }}</button>
+      <button :class="{ selected: activeWorkspace === 'recovery' }" @click="selectWorkspace('recovery')">{{ wt('operations') }}</button>
+      <button :class="{ selected: activeWorkspace === 'floor' }" @click="selectWorkspace('floor')">{{ wt('floor') }}</button>
+      <div class="workspace-language" role="group" aria-label="Language / 语言"><button :class="{active:workcellLanguage==='zh'}" :aria-pressed="workcellLanguage==='zh'" @click="workcellLanguage='zh'">中文</button><button :class="{active:workcellLanguage==='en'}" :aria-pressed="workcellLanguage==='en'" @click="workcellLanguage='en'">EN</button></div>
+      <a v-if="environmentStore.mesUiUrl && activeWorkspace!=='workstation'" :href="environmentStore.mesUiUrl" target="_blank" rel="noopener noreferrer" style="margin-left:auto;color:inherit">OpenMES ↗</a>
     </nav>
-    <div class="main-container" ref="splitContainer">
+    <WorkstationWorkspace v-if="activeWorkspace==='workstation'" />
+    <div v-else class="main-container" ref="splitContainer">
       <RecoveryWorkspace ref="recoveryWorkspaceRef" v-if="activeWorkspace === 'recovery'" :key="demoSession?.id" :initial-tab="operationsTab" @tab-change="operationsTab = $event" :agent-locked="operationsAgentLocked" :style="{ width: leftPanelWidth + 'px', flex: 'none' }" />
       <!-- Shop Floor View -->
       <ShopFloor 
@@ -76,8 +79,11 @@
         role="separator"
         aria-label="Resize operations and chat panels"
         aria-orientation="vertical"
+        tabindex="0"
+        :aria-valuenow="Math.round(leftPanelWidth)"
+        @keydown="resizeKey"
         title="Drag to resize"
-      ></div>
+      ><button aria-label="Widen chat" @pointerdown.stop @click="adjustPanel(-50)">‹</button><button aria-label="Widen workspace" @pointerdown.stop @click="adjustPanel(50)">›</button></div>
 
       <ChatWindow ref="chatWindowRef" :key="demoSession?.id" @agentComplete="onAgentComplete" @interaction-state="operationsAgentLocked = $event" />
     </div>
@@ -91,6 +97,8 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import ShopFloor from './components/ShopFloor.vue'
 import RecoveryWorkspace from './components/RecoveryWorkspace.vue'
+import WorkstationWorkspace from './components/WorkstationWorkspace.vue'
+import { workcellLanguage, wt } from './services/workstationLocale'
 import InputStage from './components/InputStage.vue'
 import ExtractionStage from './components/ExtractionStage.vue'
 import MatchingStage from './components/MatchingStage.vue'
@@ -122,7 +130,9 @@ const store = useWizardStore()
 const { currentStep, highestVisitedStep, workflowBusy, wizardData, isProcessing, canProceed } = storeToRefs(store)
 
 const steps: string[] = ['Input', 'Extraction', 'Matching', 'Generation']
-const activeWorkspace = ref<'recovery' | 'floor'>('recovery')
+type Workspace = 'recovery' | 'floor' | 'workstation'
+const activeWorkspace = ref<Workspace>(['recovery','floor'].includes(location.hash.slice(1)) ? location.hash.slice(1) as Workspace : 'workstation')
+function selectWorkspace(workspace:Workspace){activeWorkspace.value=workspace;history.replaceState(null,'',`#${workspace}`)}
 const recoveryWorkspaceRef = ref<any>(null)
 const chatWindowRef = ref<ChatWindowInstance | null>(null)
 const operationsAgentLocked = ref(false)
@@ -812,6 +822,10 @@ const simulateGeneration = (): void => {
 
 // Resizable panel logic
 const leftPanelWidth = ref(window.innerWidth * 0.74)
+try {
+  const savedWidth = Number(localStorage.getItem('a4s.console.leftPanelWidth'))
+  if (Number.isFinite(savedWidth) && savedWidth > 0) leftPanelWidth.value = savedWidth
+} catch { /* Storage is optional. */ }
 const splitContainer = ref<HTMLElement | null>(null)
 let resizeObserver: ResizeObserver | undefined
 const constrainWidth = (width: number) => {
@@ -819,11 +833,25 @@ const constrainWidth = (width: number) => {
   const maximum = Math.max(0, available - 246)
   return Math.min(maximum, Math.max(Math.min(400, maximum), width))
 }
-onMounted(() => {
+watch(splitContainer, (element) => {
+  resizeObserver?.disconnect()
   resizeObserver = new ResizeObserver(() => { leftPanelWidth.value = constrainWidth(leftPanelWidth.value) })
-  if (splitContainer.value) resizeObserver.observe(splitContainer.value)
+  if (element) {
+    leftPanelWidth.value = constrainWidth(leftPanelWidth.value)
+    resizeObserver.observe(element)
+  }
+}, {flush:'post'})
+watch(leftPanelWidth, (width) => {
+  try { localStorage.setItem('a4s.console.leftPanelWidth', String(width)) } catch { /* Storage is optional. */ }
 })
 onUnmounted(() => resizeObserver?.disconnect())
+function adjustPanel(delta:number) { leftPanelWidth.value = constrainWidth(leftPanelWidth.value + delta) }
+function resizeKey(event:KeyboardEvent) {
+  if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return
+  event.preventDefault()
+  if (event.key==='Home') leftPanelWidth.value=constrainWidth((splitContainer.value?.clientWidth || innerWidth)*.74)
+  else adjustPanel((event.key==='ArrowRight'?1:-1)*(event.shiftKey?50:20))
+}
 
 const startResize = (e: PointerEvent): void => {
   e.preventDefault()
@@ -851,11 +879,28 @@ const startResize = (e: PointerEvent): void => {
 .wizard-reset-error { color: #b42318; margin: 0 30px 12px; }
 .progress-step[aria-disabled="true"] { cursor: default; }
 .progress-step:focus-visible { outline: 2px solid #159d80; outline-offset: 4px; }
+.resizer {touch-action:none;z-index:2}
+.resizer:focus-visible {outline:2px solid #185f93;outline-offset:-1px}
+.resizer button {position:absolute;left:50%;transform:translateX(-50%);width:26px;height:30px;padding:0;background:#edf4f9;color:#185f93;border:1px solid #b8cad8;opacity:0;pointer-events:none}
+.resizer button:first-child{top:calc(50% - 34px)}
+.resizer button:last-child{top:calc(50% + 4px)}
+.resizer:hover button,.resizer:focus-within button{opacity:1;pointer-events:auto}
 .industrial-mode { width:100%; min-width:0; overflow:hidden; }
 .workspace-navigation { display: flex; gap: 12px; align-items: center; padding: 10px 20px; border-bottom: 1px solid #dce4ed; background: white; min-height: 48px; box-sizing: border-box; }
 .workspace-navigation strong { letter-spacing: .12em; color: #174f79; }
 .workspace-navigation button { border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; background: #f0f4f8; color: #34516d; }
 .workspace-navigation button.selected { background: #174f79; color: white; }
+.workspace-language{display:flex;gap:3px;margin-left:auto;border:1px solid #cbd7df;border-radius:5px;padding:2px;flex-shrink:0}
+.workspace-navigation .workspace-language button{font-size:11px;background:transparent;color:#627a89;padding:5px 9px;border-radius:3px;min-height:27px}
+.workspace-navigation .workspace-language button.active{background:#edf3f7;color:#174f79;font-weight:600}
+.workstation-mode .workspace-navigation{padding:10px 28px;gap:15px;min-height:57px}
+.workstation-mode .workspace-navigation strong{font-size:18px;letter-spacing:.01em;color:#1f4056;margin-right:20px}
+.workstation-mode .workspace-navigation strong small{font-size:9px;font-weight:400;letter-spacing:.06em;color:#5c7688;margin-left:5px}
+.workstation-mode .workspace-navigation>button{background:transparent;color:#617582;font-size:12px;border-radius:4px;min-height:33px}
+.workstation-mode .workspace-navigation>button.selected{background:#edf4f9;color:#185f93;font-weight:600}
+.workspace-navigation button:focus-visible{outline:2px solid #185f93;outline-offset:3px}
+@media(max-width:800px){.workstation-mode .workspace-navigation{padding:9px 12px;gap:6px;flex-wrap:wrap}.workstation-mode .workspace-navigation strong{margin-right:auto;font-size:16px}.workstation-mode .workspace-navigation strong small{display:none}.workspace-language{margin-left:auto}.workstation-mode .workspace-navigation>button{font-size:11px;padding:6px 8px}.workstation-mode .workspace-navigation>a{display:none}}
+@media(max-width:480px){.workstation-mode .workspace-navigation strong{flex-basis:100%;margin-bottom:2px}.workstation-mode .workspace-navigation{gap:3px}.workstation-mode .workspace-navigation>button{font-size:10px;padding:6px}.workspace-navigation .workspace-language button{padding:4px 7px;font-size:10px}}
 .workspace-navigation span { font-size: 12px; color: #6c7e91; margin-left: auto; }
 .main-container { height: auto; min-height: 0; }
 .industrial-mode .workspace-navigation { height:44px; min-height:44px; padding:6px 14px; background:#0f131a; border-color:#283240; gap:14px; }
@@ -888,4 +933,13 @@ const startResize = (e: PointerEvent): void => {
 .industrial-mode .workspace-navigation button {font-size:15px}
 .industrial-mode .workspace-navigation strong {font-size:16px}
 .industrial-mode :deep(.assistant-content), .industrial-mode :deep(.thinking-content), .industrial-mode :deep(.ask-user-card), .industrial-mode :deep(.user-content), .industrial-mode :deep(.chat-input) {font-size:16px;line-height:1.6}
+
+.workspace-navigation>button{font-size:16px!important;min-height:40px}
+.workspace-navigation .workspace-language button{font-size:14px!important;min-height:32px}
+.workstation-mode .workspace-navigation>button{font-size:16px!important}
+.application-shell:not(.workstation-mode) :deep(p),.application-shell:not(.workstation-mode) :deep(li),.application-shell:not(.workstation-mode) :deep(td),.application-shell:not(.workstation-mode) :deep(input),.application-shell:not(.workstation-mode) :deep(textarea),.application-shell:not(.workstation-mode) :deep(select),.application-shell:not(.workstation-mode) :deep(button){font-size:16px}
+.application-shell:not(.workstation-mode) :deep(small),.application-shell:not(.workstation-mode) :deep(th),.application-shell:not(.workstation-mode) :deep(label),.application-shell:not(.workstation-mode) :deep(.badge),.application-shell:not(.workstation-mode) :deep(.context-strip){font-size:14px}
+.application-shell:not(.workstation-mode) :deep(.rail-label),.application-shell:not(.workstation-mode) :deep(.breadcrumb),.application-shell:not(.workstation-mode) :deep(.asset-code),.application-shell:not(.workstation-mode) :deep(.message-time){font-size:14px}
+.industrial-mode :deep(.assistant-content),.industrial-mode :deep(.user-content),.industrial-mode :deep(.chat-input){font-size:17px}
+
 </style>

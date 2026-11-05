@@ -500,6 +500,59 @@ def _with_context(text: str, frame: Dict[str, Any]) -> str:
         )
         lines.append(f"\nShop floor: {assets or 'empty'}")
 
+    workstation = frame.get("workstation_context")
+    if isinstance(workstation, dict):
+        from ..machines.drilling_riveting.model import CELL_ID, STATE_ID, SPEC_ID, SKILLS_ID
+        if workstation.get("aas_id") == CELL_ID:
+            language = "Chinese" if workstation.get("language") == "zh" else "English"
+            measurements = workstation.get("measurements")
+            if isinstance(measurements, dict) and measurements.get("mode") == "recorded":
+                from urllib.parse import urlencode
+                asset = measurements.get("asset")
+                execution = measurements.get("execution_id")
+                if asset in ("cell", "r1", "r2", "fixture") and isinstance(execution, str) and len(execution) <= 100:
+                    query = urlencode({"asset": asset, "execution_id": execution})
+                    api_url = os.getenv("A4S_LOCAL_API_URL", "http://localhost:8000").rstrip("/")
+                    lines.append(f"\nThe active KPI dashboard uses ACQUIRED data, not the workflow simulation. "
+                        f"Read {api_url}/api/workstation/telemetry?{query} for the selected device and execution. "
+                        "A null latest means no acquired reading; never substitute a recipe setpoint or simulated zero. "
+                        "Report timestamps and live/stale/recorded status. The AAS execution telemetry below remains simulation only.")
+            lines.append(
+                f"\nActive workstation: {CELL_ID}. Reply in {language}. This is an explicitly "
+                "labelled simulation of a dual-robot drilling/riveting cell, not physical telemetry. "
+                f"Read current AAS values before answering. Execution submodel: {STATE_ID}; "
+                "Project AAS idShorts use camelCase (e.g. spindleSpeed, profileSnapshot, "
+                "rivetSegments); HTTP JSON uses the corresponding snake_case keys. "
+                "Use actual idShort paths returned by AAS, and follow semanticId to the "
+                "ConceptDescription for definitions and IEC61360 units. "
+                "read telemetry.spindle_speed for actual simulated speed and parameters.spindle_speed "
+                "for the recipe setpoint. State fields: phase, step, fault, interlocks, parameters, "
+                "telemetry, revision, roles, events. "
+                "Read profile_key, condition_key and profile_snapshot in the execution submodel "
+                "for the selected PCD revision, SHA-256, material stack, reference parameters, "
+                "source discrepancies and full strike/wait segment program. The selected profile "
+                "is not necessarily RI-04-B; cite its actual source_file and parameter_pages. "
+                "rivet_segments contains the active editable program; profile_snapshot.rivet_segments "
+                "contains the original reference program. "
+                f"Process specification: {SPEC_ID}; it defines names, units and demo input bounds. "
+                "Use profile_snapshot.parameters for selected PCD nominal values, not the legacy "
+                "base submodel's RI-04-B example values. "
+                f"Skill services: {SKILLS_ID}. Process configuration catalog: "
+                "urn:a4s:drilling-riveting:sm:configurations:01. Multimodal contracts: "
+                "urn:a4s:drilling-riveting:sm:multimodal:01. Source configurations and samples "
+                f"are available read-only at {os.getenv('A4S_LOCAL_API_URL', 'http://localhost:8000').rstrip('/')}/api/workstation/data and "
+                "/api/workstation/data/samples; external database/MQTT/OPC UA adapters are reserved, "
+                "not connected. Local sample ingestion is persistent, not real-time physical telemetry. "
+                "Demo input bounds are not "
+                "certified machine limits. countersink_offset=-0.23 has no unit stated in the PCD; "
+                "do not invent one. Read-only questions require no approval. "
+                "Recipe editing is available in the process parameter form. Do not write the execution "
+                "submodel directly: its service validates revisions, interlocks and trace evidence. "
+                "For requests to edit, explain which fields to change and ask the operator to apply "
+                "the form; never claim a change succeeded without a service result. "
+                "Explain operation data concisely; do not print commands or raw JSON in normal replies."
+            )
+
     return "\n".join(lines)
 
 

@@ -162,9 +162,12 @@ test('Wizard header Reset and stepper navigate retained results and return to In
   const {store,pinia}=await storeFor(mocks,files)
   let app
   const previousWindow=globalThis.window, previousObserver=globalThis.ResizeObserver
+  const previousLocation=globalThis.location, previousHistory=globalThis.history
   try {
     await completed(store)
     globalThis.window={innerWidth:1200}
+    globalThis.location={hash:'#floor'}
+    globalThis.history={replaceState(){}}
     globalThis.ResizeObserver=class {observe(){} disconnect(){}}
     const filename='App.vue'
     const {descriptor}=parse(readFileSync(new URL('../src/App.vue',import.meta.url),'utf8'),{filename})
@@ -176,10 +179,12 @@ test('Wizard header Reset and stepper navigate retained results and return to In
       .replace(/import \{instanceUpdates\} from .*instanceUpdates.*\r?\n/, 'const instanceUpdates = {}\n')
       .replace(/import \{ api, ApiError \} from .*services\/api.*\r?\n/, 'const {api, ApiError} = globalThis.__wizardMocks\n')
       .replace(/import \{demoSession, refreshDemoSession\} from .*demoSession.*\r?\n/, 'const {demoSession, refreshDemoSession} = globalThis.__wizardMocks\n')
+      .replace(/import \{ workcellLanguage, wt \} from .*workstationLocale.*\r?\n/, 'const {workcellLanguage, wt} = globalThis.__wizardMocks\n')
       .replace('@/services/populationPresentation.mjs', new URL('../src/services/populationPresentation.mjs', import.meta.url).href)
     Object.assign(mocks,{store,aasService:new Proxy({}, {get(){return ()=>{throw new Error('Navigation must not run pipeline')}}}),
       api:{post:mocks.api.post,get:async()=>({data:{mes_url:null}})},ApiError:Error,
-      demoSession:ref(null),refreshDemoSession:async()=>{}})
+      demoSession:ref(null),refreshDemoSession:async()=>{},workcellLanguage:ref('en'),
+      wt:key=>({workstation:'Drilling & riveting',operations:'Operations',floor:'Shop floor & AAS'}[key] || key)})
     const component=(await moduleFrom(code+'\nexport default __component',files)).default
     const host={children:[]}
     app=renderer.createApp({render:()=>h(component)});app.use(pinia);app.mount(host);await settle()
@@ -200,6 +205,7 @@ test('Wizard header Reset and stepper navigate retained results and return to In
   } finally {
     app?.unmount(); clean(pinia,files)
     globalThis.window=previousWindow;globalThis.ResizeObserver=previousObserver
+    globalThis.location=previousLocation;globalThis.history=previousHistory
   }
 })
 

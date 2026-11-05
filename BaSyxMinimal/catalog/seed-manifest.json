@@ -1,7 +1,7 @@
 {
-  "recordedOn": "2026-10-22",
+  "recordedOn": "2026-11-03",
   "directory": "BaSyxMinimal/aas",
-  "packages": 14,
+  "packages": 15,
   "collection": "CollectionofSMTs.aasx",
   "backupIncluded": false,
   "files": [
@@ -24,6 +24,11 @@
       "file": "CollectionofSMTs.aasx",
       "bytes": 773511,
       "sha256": "0445d540604235c173bd357aed1fff42d57141c439059f15f0c60bb5eade8677"
+    },
+    {
+      "file": "drilling-riveting-workstation.json",
+      "bytes": 5359314,
+      "sha256": "2ad8ea837e0cd32e96410e355b4a67035f661d9ebe06183ee34eda437ca3004b"
     },
     {
       "file": "festo-cp-lab.json",

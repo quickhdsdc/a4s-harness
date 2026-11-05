@@ -84,35 +84,40 @@ def _collect(socket: Any, until: str, limit: int = 20) -> List[Dict[str, Any]]:
 
 def test_new_instruction_waits_until_demo_mes_reset_finishes(chat_app):
     from a4s.server.production_routes import RESET_LOCK
+
     client, built = chat_app([])
-    with client.websocket_connect('/ws/chat') as socket:
+    with client.websocket_connect("/ws/chat") as socket:
         assert RESET_LOCK.acquire(blocking=False)
         try:
-            socket.send_json({'message': 'Investigate'})
-            events = _collect(socket, 'error')
-            assert 'reset is in progress' in events[-1]['content']
-            assert built['loop'].instructions == []
+            socket.send_json({"message": "Investigate"})
+            events = _collect(socket, "error")
+            assert "reset is in progress" in events[-1]["content"]
+            assert built["loop"].instructions == []
             assert not chat.agent_running()
         finally:
             RESET_LOCK.release()
-        socket.send_json({'message': 'Investigate again'})
-        _collect(socket, 'complete')
-        assert built['loop'].instructions == ['Investigate again']
+        socket.send_json({"message": "Investigate again"})
+        _collect(socket, "complete")
+        assert built["loop"].instructions == ["Investigate again"]
 
 
 def test_approval_keeps_workflow_instruction_until_finished(chat_app):
-    client, built = chat_app([RunResult('awaiting_operator', 'Approve maintenance?', 1),
-                              RunResult('finished', 'Maintenance and replanning verified', 1)])
+    client, built = chat_app(
+        [
+            RunResult("awaiting_operator", "Approve maintenance?", 1),
+            RunResult("finished", "Maintenance and replanning verified", 1),
+        ]
+    )
     prompts = []
-    with client.websocket_connect('/ws/chat') as socket:
-        socket.send_json({'message': 'Maintenance investigation: fault transition detected.'})
-        _collect(socket, 'awaiting_input')
-        session = built['session']
+    with client.websocket_connect("/ws/chat") as socket:
+        socket.send_json({"message": "Maintenance investigation: fault transition detected."})
+        _collect(socket, "awaiting_input")
+        session = built["session"]
         session._prompt_for = lambda instruction: prompts.append(instruction) or instruction
-        built['loop'].set_system_prompt = lambda prompt: None
-        socket.send_json({'message': 'Approve'})
-        _collect(socket, 'complete')
-        assert prompts == ['Maintenance investigation: fault transition detected.']
+        built["loop"].set_system_prompt = lambda prompt: None
+        socket.send_json({"message": "Approve"})
+        _collect(socket, "complete")
+        assert prompts == ["Maintenance investigation: fault transition detected."]
         assert session._pending_instruction is None
 
 
@@ -120,14 +125,17 @@ def test_approval_keeps_workflow_instruction_until_finished(chat_app):
 # the ordinary turn
 # ---------------------------------------------------------------------------
 
+
 def test_a_run_streams_the_shapes_the_chat_pane_already_draws(chat_app) -> None:
     """The pane's switch statement is the contract, and it was written against
     the predecessor. Emitting a shape it does not handle shows as a pane that
     stays empty while the agent works."""
+
     def script(loop: FakeLoop) -> RunResult:
         loop.observer("assistant", {"text": "Reading the datasheet.", "step": 1})
-        loop.observer("tool_call", {"id": "c1", "name": "shell",
-                                    "arguments": {"command": "aas shell list"}})
+        loop.observer(
+            "tool_call", {"id": "c1", "name": "shell", "arguments": {"command": "aas shell list"}}
+        )
         loop.observer("tool_result", {"id": "c1", "name": "shell", "output": "2 shells"})
         return RunResult("finished", "listed the shells", 2)
 
@@ -138,7 +146,7 @@ def test_a_run_streams_the_shapes_the_chat_pane_already_draws(chat_app) -> None:
 
     kinds = [m["type"] for m in seen]
     assert "assistant_message" in kinds
-    assert kinds.count("tool_call") == 2          # called, then completed
+    assert kinds.count("tool_call") == 2  # called, then completed
     called, completed = [m for m in seen if m["type"] == "tool_call"]
     assert called["tool_call_id"] == completed["tool_call_id"] == "c1"
     assert called["tool_status"] == "called"
@@ -152,13 +160,17 @@ def test_the_wizards_context_travels_in_the_instruction(chat_app) -> None:
     reached the model another way would be invisible to a replay."""
     client, built = chat_app([RunResult("finished", "ok", 1)])
     with client.websocket_connect("/ws/chat") as socket:
-        socket.send_json({
-            "message": "extract the datasheet",
-            "file_context": {"name": "d.pdf", "path": "/tmp/d.pdf"},
-            "wizard_context": {"aasServerEndpoint": "http://basyx:8081",
-                               "targetAAS": "AGV_042",
-                               "selectedTemplates": ["urn:tpl:nameplate"]},
-        })
+        socket.send_json(
+            {
+                "message": "extract the datasheet",
+                "file_context": {"name": "d.pdf", "path": "/tmp/d.pdf"},
+                "wizard_context": {
+                    "aasServerEndpoint": "http://basyx:8081",
+                    "targetAAS": "AGV_042",
+                    "selectedTemplates": ["urn:tpl:nameplate"],
+                },
+            }
+        )
         _collect(socket, "complete")
 
     (instruction,) = built["loop"].instructions
@@ -199,17 +211,17 @@ def test_stop_frame_ends_busy_turn_then_accepts_new_instruction(chat_app) -> Non
     assert built["loop"].instructions == ["long task", "new task"]
 
 
-def test_asking_the_operator_releases_the_pane_without_ending_the_session(
-    chat_app
-) -> None:
+def test_asking_the_operator_releases_the_pane_without_ending_the_session(chat_app) -> None:
     """`awaiting_input` and `complete` are different events in the pane: one
     lets the wizard opportunistically load results, the other says the run
     finished. Sending `complete` for a question would make the wizard give up
     waiting for an extraction that has not happened."""
-    client, built = chat_app([
-        RunResult("awaiting_operator", "Which template applies?", 1),
-        RunResult("finished", "used the nameplate template", 2),
-    ])
+    client, built = chat_app(
+        [
+            RunResult("awaiting_operator", "Which template applies?", 1),
+            RunResult("finished", "used the nameplate template", 2),
+        ]
+    )
     with client.websocket_connect("/ws/chat") as socket:
         socket.send_json({"message": "build the passport"})
         first = _collect(socket, "awaiting_input")
@@ -233,6 +245,7 @@ def test_a_failed_run_is_reported_rather_than_swallowed(chat_app) -> None:
 # the gate, asking through the socket
 # ---------------------------------------------------------------------------
 
+
 class _Action:
     command = "aas set urn:sm BarrelZone3 255"
     subject = "urn:sm/BarrelZone3"
@@ -243,15 +256,20 @@ class _Request:
     action = _Action()
 
     def as_dict(self) -> Dict[str, Any]:
-        return {"question": "Approve this write?",
-                "options": ["Approve, just this once", "Refuse, and tell the agent why"]}
+        return {
+            "question": "Approve this write?",
+            "options": ["Approve, just this once", "Refuse, and tell the agent why"],
+        }
 
 
-@pytest.mark.parametrize("answer,allowed,note", [
-    ("Approve, just this once", True, ""),
-    ("Refuse, and tell the agent why", False, ""),
-    ("yes, but 240", False, "yes, but 240"),
-])
+@pytest.mark.parametrize(
+    "answer,allowed,note",
+    [
+        ("Approve, just this once", True, ""),
+        ("Refuse, and tell the agent why", False, ""),
+        ("yes, but 240", False, "yes, but 240"),
+    ],
+)
 def test_the_gate_asks_through_the_socket_and_free_text_is_an_instruction(
     chat_app, monkeypatch, answer: str, allowed: bool, note: str
 ) -> None:
@@ -291,9 +309,7 @@ def test_the_gate_asks_through_the_socket_and_free_text_is_an_instruction(
     assert decision.note == note
 
 
-def test_an_answer_to_the_gate_is_not_started_as_a_new_run(
-    chat_app, monkeypatch
-) -> None:
+def test_an_answer_to_the_gate_is_not_started_as_a_new_run(chat_app, monkeypatch) -> None:
     """The run is blocked inside the approver when that frame arrives.
 
     Treating it as an instruction would start a second agent on the same ledger
@@ -360,6 +376,24 @@ def test_a_second_message_while_the_agent_works_is_refused(chat_app) -> None:
 # ---------------------------------------------------------------------------
 # reset
 # ---------------------------------------------------------------------------
+
+
+def test_acquired_dashboard_context_uses_selected_asset_and_batch(monkeypatch):
+    monkeypatch.setenv("A4S_LOCAL_API_URL", "http://localhost:8001")
+    content = chat._with_context(
+        "What is the spindle speed?",
+        {
+            "message": "What is the spindle speed?",
+            "workstation_context": {
+                "aas_id": "urn:a4s:drilling-riveting:cell:01",
+                "language": "en",
+                "measurements": {"mode": "recorded", "asset": "r1", "execution_id": "batch_12"},
+            },
+        },
+    )
+    assert "/api/workstation/telemetry?asset=r1&execution_id=batch_12" in content
+    assert "null latest means no acquired reading" in content
+
 
 def test_reset_clears_the_pane_and_says_it_deletes_nothing(chat_app) -> None:
     """A route that deleted from the ledger would break the hash chain, which

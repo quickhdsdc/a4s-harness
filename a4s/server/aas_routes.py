@@ -475,13 +475,19 @@ def _referenced_concepts(
     file a dangling pointer once it leaves this repository.
     """
     wanted = set()
-    for submodel in submodels:
-        for node in walk(submodel):
-            if node.semantic_id:
-                wanted.add(node.semantic_id)
-        for key in (submodel.get("semanticId") or {}).get("keys") or []:
-            if key.get("value"):
-                wanted.add(key["value"])
+    def collect(value):
+        if isinstance(value, dict):
+            references = [value.get("semanticId") or {}, *value.get("supplementalSemanticIds", [])]
+            for reference in references:
+                for key in reference.get("keys", []):
+                    if key.get("value"):
+                        wanted.add(key["value"])
+            for child in value.values():
+                collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+    collect(submodels)
     if not wanted:
         return []
     try:

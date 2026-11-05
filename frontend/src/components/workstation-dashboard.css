@@ -1,0 +1,274 @@
+.ws-telemetry,
+.ws-sample-preview {
+  background: #fff;
+  border: 1px solid var(--wc-line);
+  border-radius: 6px;
+  padding: 18px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.ws-telemetry {
+  container-type: inline-size;
+}
+.wc .ws-kpis > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.ws-kpis strong {
+  white-space: nowrap;
+}
+.ws-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ws-section-heading h2,
+.ws-section-heading h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.ws-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.wc .ws-controls select,
+.wc .ws-controls button,
+.ws-sample-preview select,
+.ws-mes-filter select {
+  border: 1px solid #c5d2dd;
+  background: #fff;
+  color: var(--wc-ink);
+  border-radius: 4px;
+  min-height: 40px;
+  padding: 7px 9px;
+  font-size: 14px;
+  max-width: 100%;
+}
+.ws-controls button[aria-pressed="true"] {
+  background: #edf4fa;
+  color: #145e8b;
+}
+.ws-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.wc .ws-kpis > button {
+  background: white;
+  color: var(--wc-ink);
+  padding: 12px;
+  text-align: left;
+  border: 0;
+  border-right: 1px solid var(--wc-line);
+  border-radius: 0;
+  min-width: 0;
+  cursor: pointer;
+}
+.wc .ws-kpis > button:last-child {
+  border: 0;
+}
+.wc .ws-kpis > button:hover,
+.wc .ws-kpis > button.selected {
+  background: #f0f6fa;
+}
+.ws-kpis > button > span {
+  display: block;
+  font-size: 14px;
+  color: var(--wc-muted);
+}
+.ws-kpis strong {
+  display: block;
+  font-family: "Bahnschrift", "Consolas", monospace;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.ws-kpis strong small {
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.ws-kpi-status {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ws-kpi-status.live {
+  color: #1a755a;
+}
+.ws-kpi-status.stale {
+  color: #8b621e;
+}
+.ws-trend {
+  border-top: 1px solid var(--wc-line);
+  padding-top: 18px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.ws-trend .ws-controls select {
+  max-width: 210px;
+}
+.ws-signal-plot {
+  min-height: 160px;
+  background: #fafcfd;
+  border: 1px solid #e2e9ef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ws-signal-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 210px;
+}
+.ws-signal-plot text {
+  font-size: 14px;
+  fill: #526b7e;
+}
+.ws-empty {
+  padding: 32px 16px;
+  color: var(--wc-muted);
+  font-size: 15px;
+  text-align: center;
+}
+.ws-event-timeline {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.ws-event-timeline h3 {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.ws-event-timeline > div {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid var(--wc-line);
+}
+.ws-event-timeline time {
+  color: var(--wc-muted);
+}
+.wc-twin:not(.moving) .wc-active-hole {
+  animation-play-state: paused;
+}
+.ws-signal-context {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  color: var(--wc-muted);
+  font-size: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.ws-trend details {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.ws-trend summary {
+  cursor: pointer;
+  color: var(--wc-blue);
+  margin-bottom: 12px;
+}
+.ws-sample-preview img,
+.ws-sample-preview video {
+  display: block;
+  max-width: 100%;
+  max-height: 520px;
+  margin: 12px auto;
+  background: #f5f8fa;
+}
+.ws-sample-preview audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.ws-sample-preview select {
+  margin: 12px 0;
+  max-width: 100%;
+}
+.ws-sample-preview .wc-data-table-scroll {
+  margin-top: 18px;
+}
+.ws-mes .ws-section-heading {
+  margin-top: 8px;
+}
+.ws-mes h3 {
+  margin: 24px 0 14px;
+  font-size: 18px;
+}
+.ws-mes-counts {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--wc-line);
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.ws-mes-counts strong {
+  font-size: 24px;
+  margin-left: 10px;
+}
+.ws-mes-counts time {
+  margin-left: auto;
+  color: var(--wc-muted);
+  font-size: 14px;
+}
+.ws-mes-filter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+}
+.ws-mes td small {
+  display: block;
+  color: var(--wc-muted);
+  margin-top: 6px;
+  font-size: 14px;
+}
+@container (max-width:800px) {
+  .ws-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-kpis > button:nth-child(2n) {
+    border-right: 0;
+  }
+  .ws-section-heading {
+    align-items: flex-start;
+  }
+  .ws-trend .ws-controls {
+    width: 100%;
+  }
+  .ws-signal-plot svg {
+    min-height: 150px;
+  }
+}
+@container (max-width:450px) {
+  .ws-telemetry {
+    padding: 14px;
+  }
+  .wc .ws-kpis > button {
+    padding: 10px 6px;
+  }
+  .ws-kpis strong {
+    font-size: 24px;
+  }
+  .ws-mes-counts time {
+    margin-left: 0;
+  }
+  .ws-controls select {
+    min-width: 0;
+    max-width: 155px;
+  }
+}

@@ -1,0 +1,222 @@
+.wc .wc-overview-grid {
+  align-items: start;
+  gap: 14px;
+}
+.wc .wc-twin {
+  flex: none;
+}
+.wc .wc-twin-heading {
+  padding: 12px 16px 4px;
+  flex-wrap: wrap;
+}
+.wc .wc-twin-heading h2 {
+  font-size: 18px;
+}
+.wc .wc-twin-svg {
+  flex: none;
+  min-height: 0;
+  max-height: 340px;
+}
+.wc .wc-twin-footer {
+  justify-content: flex-end;
+  min-height: 26px;
+  padding: 2px 12px;
+}
+.wc .wc-parameter-panel {
+  align-self: start;
+}
+.wc .wc-parameter-panel > header {
+  padding: 14px 16px 12px;
+}
+.wc .wc-parameter-panel form {
+  flex: none;
+  padding: 14px 16px;
+}
+.wc .wc-parameter-fields {
+  flex: none;
+  gap: 12px;
+}
+.wc .wc-param-actions {
+  margin-top: 14px;
+}
+.wc .wc-param-tabs {
+  padding: 0 16px 12px;
+}
+.wc .wc-profile-panel {
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.wc .wc-profile-heading {
+  margin-bottom: 8px;
+}
+.wc .wc-profile-confirm {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: 1px solid var(--wc-line);
+  border-radius: 6px;
+  padding: 24px;
+  color: var(--wc-ink);
+  background: #fff;
+  box-shadow: 0 16px 60px #173b5329;
+}
+.wc .wc-profile-confirm::backdrop {
+  background: #173b5340;
+}
+.wc .wc-profile-confirm p {
+  margin: 16px 0 24px;
+  line-height: 1.7;
+}
+.wc-profile-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.wc .wc-page-header {
+  margin-bottom: 18px;
+}
+.wc .wc-tabs {
+  margin-bottom: 16px;
+}
+.wc .wc-cycle {
+  margin-top: 14px;
+  padding: 14px 16px;
+}
+.wc .wc-sequence {
+  margin: 16px 0;
+  gap: 10px;
+}
+.wc .wc-progress-row {
+  padding-top: 12px;
+}
+.wc-sim-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wc .wc-sim-controls button {
+  min-height: 38px;
+  font-size: 14px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+.wc .ws-telemetry {
+  margin-top: 14px;
+  padding: 12px 16px;
+}
+.wc .ws-telemetry > .ws-section-heading {
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.wc .ws-telemetry > .ws-section-heading h2 {
+  font-size: 17px;
+}
+.wc .ws-telemetry > .ws-section-heading .ws-controls {
+  gap: 6px;
+}
+.wc .ws-telemetry .ws-controls button,
+.wc .ws-telemetry .ws-controls select {
+  min-height: 34px;
+  padding: 5px 8px;
+}
+.wc .ws-kpis > button {
+  padding: 10px 14px;
+}
+.wc .ws-kpis strong {
+  margin: 6px 0;
+  font-size: 26px;
+}
+.wc .ws-kpi-status {
+  font-size: 14px;
+}
+.wc .ws-floating-trend {
+  z-index: 1000;
+  margin: 0;
+  border: 1px solid #b9ccd9;
+  border-radius: 6px;
+  background: #fff;
+  padding: 16px;
+  overflow: auto;
+  box-shadow: 0 12px 40px #173b5328;
+  box-sizing: border-box;
+  outline: none;
+  min-width: 0;
+}
+.wc .ws-floating-trend .ws-section-heading {
+  margin-bottom: 10px;
+}
+.wc .ws-floating-trend h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.wc .ws-floating-trend .ws-controls select {
+  min-height: 34px;
+}
+.wc .ws-floating-trend .ws-signal-context {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.wc .ws-floating-trend .ws-sample-preview {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wc .ws-floating-trend .ws-sample-preview > header {
+  display: none;
+}
+.wc .ws-floating-trend .ws-sample-preview img,
+.wc .ws-floating-trend .ws-sample-preview video {
+  max-height: 300px;
+}
+.wc .ws-floating-trend .ws-empty {
+  margin: 0;
+  padding: 30px 12px;
+  min-height: 0;
+}
+.wc .ws-floating-trend .ws-event-timeline {
+  margin-top: 12px;
+}
+.wc .ws-floating-trend .ws-event-timeline > div {
+  padding: 8px 0;
+}
+.wc .wc-scene-resource:focus {
+  outline: none;
+}
+.wc .wc-scene-resource:focus-visible {
+  outline: 2px solid #1764a1;
+  outline-offset: 5px;
+}
+.wc .wc-model-resources a {
+  color: var(--wc-ink);
+  text-decoration: none;
+}
+@media (pointer: coarse) {
+  .wc .wc-sim-controls button,
+  .wc .ws-media-trigger {
+    min-height: 44px;
+  }
+}
+@container (max-width:650px) {
+  .wc .wc-twin-heading {
+    gap: 8px;
+  }
+  .wc .wc-sim-controls {
+    margin-left: auto;
+  }
+  .wc .ws-telemetry > .ws-section-heading .ws-controls {
+    width: 100%;
+  }
+  .wc .ws-telemetry .ws-media-trigger {
+    padding: 5px 7px;
+  }
+  .wc .ws-kpis > button {
+    padding: 8px;
+  }
+  .wc .ws-kpis strong {
+    font-size: 24px;
+  }
+}

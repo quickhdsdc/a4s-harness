@@ -70,7 +70,10 @@ class Endpoint:
                 "(deployments differ per host, so there is no default)."
             )
         verify = os.getenv("A4S_AAS_SSL_VERIFY", "false").strip().lower() in (
-            "1", "true", "yes", "on",
+            "1",
+            "true",
+            "yes",
+            "on",
         )
         return cls(base_url=base.rstrip("/"), token=os.getenv("A4S_AAS_TOKEN"), verify_tls=verify)
 
@@ -154,9 +157,7 @@ class BasyxClient:
         Both identifiers are base64url-encoded: AAS Part 2 encodes every
         Identifier appearing in a path segment, and this endpoint has two.
         """
-        self.delete(
-            f"/shells/{encode_id(shell_id)}/submodel-refs/{encode_id(submodel_id)}"
-        )
+        self.delete(f"/shells/{encode_id(shell_id)}/submodel-refs/{encode_id(submodel_id)}")
 
     def replace_submodel(self, submodel_id: str, submodel: Dict[str, Any]) -> Any:
         """Overwrite a submodel wholesale.
@@ -193,11 +194,36 @@ class BasyxClient:
         is not an error -- indexing still works, with weaker descriptors.
         """
         try:
-            return _paged(self.get("/concept-descriptions", params={"limit": limit}))
+            result, cursor, seen = [], None, set()
+            while True:
+                params = {"limit": limit}
+                if cursor:
+                    params["cursor"] = cursor
+                body = self.get("/concept-descriptions", params=params)
+                result.extend(_paged(body))
+                cursor = (
+                    body.get("paging_metadata", {}).get("cursor")
+                    if isinstance(body, dict)
+                    else None
+                )
+                if not cursor:
+                    return result
+                if cursor in seen:
+                    raise RuntimeError("ConceptDescription pagination repeated a cursor")
+                seen.add(cursor)
         except AasHttpError as exc:
             if exc.status == 404:
                 return []
             raise
+
+    def get_concept_description(self, identifier: str) -> Dict[str, Any]:
+        return self.get(f"/concept-descriptions/{encode_id(identifier)}")
+
+    def create_concept_description(self, concept: Dict[str, Any]) -> Any:
+        return self.post("/concept-descriptions", concept)
+
+    def replace_concept_description(self, identifier: str, concept: Dict[str, Any]) -> Any:
+        return self.put(f"/concept-descriptions/{encode_id(identifier)}", concept)
 
     # -- submodel elements -----------------------------------------------
 
@@ -241,17 +267,13 @@ class BasyxClient:
         """POST a new element under ``parent`` (root of the submodel if empty)."""
         return self.post(self._element_url(submodel_id, parent), element)
 
-    def replace_element(
-        self, submodel_id: str, path: ElementPath, element: Dict[str, Any]
-    ) -> Any:
+    def replace_element(self, submodel_id: str, path: ElementPath, element: Dict[str, Any]) -> Any:
         return self.put(self._element_url(submodel_id, path), element)
 
     def delete_element(self, submodel_id: str, path: ElementPath) -> None:
         self.delete(self._element_url(submodel_id, path))
 
-    def invoke_operation(
-        self, submodel_id: str, path: ElementPath, payload: Dict[str, Any]
-    ) -> Any:
+    def invoke_operation(self, submodel_id: str, path: ElementPath, payload: Dict[str, Any]) -> Any:
         return self.post(self._element_url(submodel_id, path) + "/invoke", payload)
 
 

@@ -15,6 +15,15 @@ If you use this work in your research, please [cite the A4S paper](#citation).
 
 ## Use cases
 
+### Dual-robot drilling and riveting workstation
+
+Configure drilling, countersinking and riveting recipes, inspect a panel workcell
+twin, and ask the existing agent about current AAS parameters and execution state.
+The bilingual workstation includes cooperative process simulation, capability-based
+scenario binding, fault recovery and persistent execution evidence.
+See the [workstation guide](docs/drilling-riveting-workstation.md) for setup,
+source provenance and the boundary between simulated data and physical equipment.
+
 ### AAS Creation for machine integration
 
 Discover an asset, create its AAS from a blueprint, and enrich it with structured
@@ -57,6 +66,11 @@ See [the tutorial](docs/tutorial.md) for setup. In brief, install the Python
 package and frontend dependencies, configure the local services, then run
 `start.cmd` on Windows. The Operations page can use its built-in simulation;
 no physical OPC UA server is needed to explore that workflow.
+
+For the [drilling/riveting workstation](docs/drilling-riveting-workstation.md), run
+`start.cmd --skip-mes`. The full `start.cmd` also restores configured local OpenMES
+containers and missing images while retaining Docker volumes. It chooses a free
+API port if 8000 belongs to another application; use the URLs printed at startup.
 
 ## Required AAS dependency versions
 

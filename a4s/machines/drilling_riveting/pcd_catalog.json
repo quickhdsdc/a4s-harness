@@ -1,0 +1,1535 @@
+{
+  "schema_version": 1,
+  "default_profile": "pcd_04_b",
+  "profiles": [
+    {
+      "key": "pcd_01_c",
+      "document": "PCD-C919-KE5-KUKA-RI-01-C",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-01-C",
+      "revision": "C",
+      "source_file": "PCD-C919-KE5-KUKA-RI-01-C.pdf",
+      "source_sha256": "098afb748673bb65ea39d2dba8a19a136456e3121ccb7f7fefed049625ec8867",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2060-T8E30",
+      "exit_material": "2099-T83",
+      "fastener": "NAS1097KE5-5",
+      "product_stack_min_mm": 2.8,
+      "product_stack_max_mm": 3.8,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.22,
+        "rivet_time": 100,
+        "rivet_torque": 10,
+        "bucking_force": 20
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 3.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.6,
+          "calculated_total_mm": 3.6,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3.2,
+          "calculated_total_mm": 3.2,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3.6,
+          "calculated_total_mm": 3.6,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_6": {
+          "index": 6,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.2,
+          "stated_total_mm": 2.8,
+          "calculated_total_mm": 2.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_7": {
+          "index": 7,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.2,
+          "calculated_total_mm": 3.2,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 20,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 4,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 550,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 2.8,
+        "stack_max": 3.8,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "tool_card_extended_review",
+          "zh": "第3页刀具卡列2060/2060，正文第1页为2060/2099，适用范围需分别核对。",
+          "en": "The p.3 tool card lists 2060/2060, unlike the p.1 2060/2099 stack. The scopes are retained separately."
+        }
+      }
+    },
+    {
+      "key": "pcd_02_b",
+      "document": "PCD-C919-KE5-KUKA-RI-02-B",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-02-B",
+      "revision": "B",
+      "source_file": "PCD-C919-KE5-KUKA-RI-02-B.pdf",
+      "source_sha256": "6a6527db120e93dff24f60c28e4c13999a9cf282062ab9b882b41d43617d6e46",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2060-T8E30",
+      "exit_material": "2024(clad)-O-T42",
+      "fastener": "NAS1097KE5-5",
+      "product_stack_min_mm": 2.87,
+      "product_stack_max_mm": 3.8,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.19,
+        "rivet_time": 100,
+        "rivet_torque": 20,
+        "bucking_force": 40
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.27,
+          "stated_total_mm": 3.07,
+          "calculated_total_mm": 3.07,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.27,
+          "stated_total_mm": 3.47,
+          "calculated_total_mm": 3.47,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.27,
+          "stated_total_mm": 2.87,
+          "calculated_total_mm": 2.87,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 3.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_6": {
+          "index": 6,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 3.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_7": {
+          "index": 7,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3,
+          "calculated_total_mm": 3.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 16,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 600,
+          "flow_channels": 2,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 2.87,
+        "stack_max": 3.8,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {}
+    },
+    {
+      "key": "pcd_03_c",
+      "document": "PCD-C919-KE5-KUKA-RI-03-C",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-03-C",
+      "revision": "C",
+      "source_file": "PCD-C919-KE5-KUKA-RI-03-C.pdf",
+      "source_sha256": "5b4d5d1bc20cded821228aa2bb115314c09c11146e0b28bd56b05b367eca602e",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2060-T8E30",
+      "exit_material": "7075(clad)-O-T62 / 7050-T7451",
+      "fastener": "NAS1097KE5-5",
+      "product_stack_min_mm": 3.4,
+      "product_stack_max_mm": 3.4,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.23,
+        "rivet_time": 100,
+        "rivet_torque": 10,
+        "bucking_force": 20
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "7075(clad)-O-T62",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "7050-T7451",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 20,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 600,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.4,
+        "stack_max": 3.4,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {}
+    },
+    {
+      "key": "pcd_04_b",
+      "document": "PCD-C919-KE5-KUKA-RI-04-B",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-04-B",
+      "revision": "B",
+      "source_file": "PCD-C919-KE5-KUKA-RI-04-B.pdf",
+      "source_sha256": "bde1fb69729b59f60a1ff648ac70f6feadd5fb3936e7c2189c4f4c14136c0c91",
+      "page_count": 6,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2524-T3(ML)",
+      "exit_material": "2099-T83",
+      "fastener": "NAS1097KE5-5",
+      "product_stack_min_mm": 3.2,
+      "product_stack_max_mm": 3.6,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.23,
+        "rivet_time": 100,
+        "rivet_torque": 14,
+        "bucking_force": 40
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.2,
+          "calculated_total_mm": 3.2,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2,
+          "stated_total_mm": 3.6,
+          "calculated_total_mm": 3.6,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 1
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 600,
+          "flow_channels": 2,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.2,
+        "stack_max": 3.6,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "tool_card_mismatch",
+          "zh": "第3页刀具适用卡列出 NAS1097KE5-7 及三层材料，与第1页 NAS1097KE5-5、两层工况不一致；未擅自合并。",
+          "en": "The p.3 tool card lists NAS1097KE5-7 and three layers, unlike the p.1 KE5-5 two-layer cases. Kept as a source discrepancy."
+        }
+      }
+    },
+    {
+      "key": "pcd_05_d",
+      "document": "PCD-C919-KE5-KUKA-RI-05-D",
+      "document_heading": "PCD-C919-KE5-RI-05-D",
+      "revision": "D",
+      "source_file": "PCD-C919-KE5-KUKA-RI-05-D.pdf",
+      "source_sha256": "f29ee37abf44e80094524d09ffa0eefd842d807f0703110605d7de17e53ff57d",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2524-T3(ML)",
+      "exit_material": "2024(clad)-O-T42",
+      "fastener": "NAS1097KE5-5",
+      "product_stack_min_mm": 2.87,
+      "product_stack_max_mm": 3.8,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.28,
+        "rivet_time": 100,
+        "rivet_torque": 10,
+        "bucking_force": 20
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3,
+          "calculated_total_mm": 3.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 3.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.27,
+          "stated_total_mm": 2.87,
+          "calculated_total_mm": 2.87,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.4,
+          "stated_total_mm": 3,
+          "calculated_total_mm": 3.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 3.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 20,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 225,
+          "flow_channels": 2,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 2.87,
+        "stack_max": 3.8,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "document_title_difference",
+          "zh": "文件名含 KUKA，首页标题为 PCD-C919-KE5-RI-05-D；两者均保留。",
+          "en": "The filename includes KUKA, while the document heading omits it. Both identities are retained."
+        },
+        "issue_2": {
+          "code": "tool_card_extended_review",
+          "zh": "第3页刀具卡首层为2024-T3包铝，正文为2524-T3(ML)，未混用两者。",
+          "en": "The p.3 tool card entry material is 2024-T3 clad, whereas the main process table specifies 2524-T3(ML)."
+        }
+      }
+    },
+    {
+      "key": "pcd_06_b",
+      "document": "PCD-C919-KE5-KUKA-RI-06-B",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-06-B",
+      "revision": "B",
+      "source_file": "PCD-C919-KE5-KUKA-RI-06-B.pdf",
+      "source_sha256": "8ed2eea9297490611e811b3d2bf49aece9032c99566bbcdf3f68399a5e8fc61f",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2524-T3(ML)",
+      "exit_material": "7075(clad)-O-T62 / 7050-T7451",
+      "fastener": "NAS1097KE5-6",
+      "product_stack_min_mm": 3.4,
+      "product_stack_max_mm": 3.4,
+      "theoretical_stack_min_mm": 2.5,
+      "theoretical_stack_max_mm": 3.9,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.22,
+        "rivet_time": 100,
+        "rivet_torque": 10,
+        "bucking_force": 20
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "7075(clad)-O-T62",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "7050-T7451",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 20,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 400,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.4,
+        "stack_max": 3.4,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "tool_card_extended_review",
+          "zh": "第3页刀具卡为NAS1097KE5-5及2060/2099；正文为KE5-6及2524/7075或7050，标识与材料均不同。",
+          "en": "The p.3 tool card lists KE5-5 and 2060/2099, unlike the main KE5-6 and 2524/7075 or 7050 cases."
+        }
+      }
+    },
+    {
+      "key": "pcd_07_c",
+      "document": "PCD-C919-KE5-KUKA-RI-07-C",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-07-C",
+      "revision": "C",
+      "source_file": "PCD-C919-KE5-KUKA-RI-07-C.pdf",
+      "source_sha256": "f671f2a7fc7677fb4587bbf136374fc9534d6ad89bc5464f33493118e3a3906b",
+      "page_count": 7,
+      "parameter_pages": "2,3",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2060-T8E30",
+      "exit_material": "2024(clad)-O-T42",
+      "fastener": "NAS1097KE5-6",
+      "product_stack_min_mm": 3.4,
+      "product_stack_max_mm": 5.2,
+      "theoretical_stack_min_mm": 4,
+      "theoretical_stack_max_mm": 5.4,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.38,
+        "rivet_time": 150,
+        "rivet_torque": 20,
+        "bucking_force": 40
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.27,
+          "stated_total_mm": 3.07,
+          "calculated_total_mm": 3.07,
+          "layer_sum_consistent": true,
+          "within_product_range": false,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 4,
+          "calculated_total_mm": 4.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 4,
+          "calculated_total_mm": 4.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 3,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 4.8,
+          "calculated_total_mm": 4.8,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 3,
+          "exit_material": "2024(clad)-O-T42",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 4.6,
+          "calculated_total_mm": 4.6,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_04": {
+          "order": 4,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_05": {
+          "order": 5,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_06": {
+          "order": 6,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_07": {
+          "order": 7,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_08": {
+          "order": 8,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_09": {
+          "order": 9,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_10": {
+          "order": 10,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_11": {
+          "order": 11,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_12": {
+          "order": 12,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 3
+        },
+        "segment_13": {
+          "order": 13,
+          "kind": "strike",
+          "duration_ms": 300,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 3
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.4,
+        "stack_max": 5.2,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.1,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "range_conflict",
+          "zh": "第1页工况1总厚度3.07 mm，低于同页产品厚度范围3.4–5.2 mm；按原文保留。",
+          "en": "Case 1 states 3.07 mm, below the same page's 3.4–5.2 mm product range. Source values are retained."
+        },
+        "issue_2": {
+          "code": "tool_card_material_difference",
+          "zh": "第4页刀具卡材料为2060/2060，与第1页2060/2024叠层不同。",
+          "en": "The p.4 tool card lists 2060/2060, whereas p.1 lists 2060/2024."
+        },
+        "issue_3": {
+          "code": "repeated_segment_labels",
+          "zh": "第6段后若干流量、扭矩与顶紧力列重复标为“分段4”；行序和数值均保留。",
+          "en": "Several columns after segment 6 repeat the label segment 4. Row order and values are preserved."
+        }
+      }
+    },
+    {
+      "key": "pcd_08_d",
+      "document": "PCD-C919-KE5-KUKA-RI-08-D",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-08-D",
+      "revision": "D",
+      "source_file": "PCD-C919-KE5-KUKA-RI-08-D.pdf",
+      "source_sha256": "e656002589fcb43253d9dcdf1998c223d14160a4972e596d2ef50d41a392dcf2",
+      "page_count": 7,
+      "parameter_pages": "2,3",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2060-T8E30",
+      "exit_material": "2099-T83",
+      "fastener": "NAS1097KE5-6",
+      "product_stack_min_mm": 3.4,
+      "product_stack_max_mm": 5.2,
+      "theoretical_stack_min_mm": 4,
+      "theoretical_stack_max_mm": 5.4,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.38,
+        "rivet_time": 150,
+        "rivet_torque": 20,
+        "bucking_force": 40
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 4,
+          "calculated_total_mm": 4.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 4,
+          "calculated_total_mm": 4.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.8,
+          "stated_total_mm": 4.2,
+          "calculated_total_mm": 4.2,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 3,
+          "stated_total_mm": 4.6,
+          "calculated_total_mm": 4.6,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2.8,
+          "stated_total_mm": 5,
+          "calculated_total_mm": 5.0,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_6": {
+          "index": 6,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 3,
+          "stated_total_mm": 5.2,
+          "calculated_total_mm": 5.2,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_7": {
+          "index": 7,
+          "entry_material": "2060-T8E30",
+          "entry_thickness_mm": 1.8,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 3.4,
+          "layer_sum_consistent": true,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_04": {
+          "order": 4,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_05": {
+          "order": 5,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_06": {
+          "order": 6,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_07": {
+          "order": 7,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_08": {
+          "order": 8,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_09": {
+          "order": 9,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_10": {
+          "order": 10,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_11": {
+          "order": 11,
+          "kind": "strike",
+          "duration_ms": 150,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 10,
+          "source_page": 2
+        },
+        "segment_12": {
+          "order": 12,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 3
+        },
+        "segment_13": {
+          "order": 13,
+          "kind": "strike",
+          "duration_ms": 300,
+          "flow_channels": 2,
+          "seating_torque_pct": 20,
+          "bucking_force_daN": 40,
+          "source_page": 3
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.4,
+        "stack_max": 5.2,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.1,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "tool_card_material_difference",
+          "zh": "第4页刀具卡材料为2060/2060，与第1页2060/2099叠层不同。",
+          "en": "The p.4 tool card lists 2060/2060, whereas p.1 lists 2060/2099."
+        },
+        "issue_2": {
+          "code": "revision_history_not_active_values",
+          "zh": "第3页升版记录提到旧版第3段1200 ms，当前表格为13段；采用当前表格，不混用历史参数。",
+          "en": "Revision history mentions an older 1200 ms third segment. The current 13-segment table is used without mixing historical settings."
+        },
+        "issue_3": {
+          "code": "repeated_segment_labels",
+          "zh": "第6段后若干列重复标为“分段4”；保留行序和数值，不自动推断控制器变量。",
+          "en": "Several later columns repeat segment 4 labels. Row order is retained without inventing controller mappings."
+        }
+      }
+    },
+    {
+      "key": "pcd_09_b",
+      "document": "PCD-C919-KE5-KUKA-RI-09-B",
+      "document_heading": "PCD-C919-KE5-KUKA-RI-09-B",
+      "revision": "B",
+      "source_file": "PCD-C919-KE5-KUKA-RI-09-B.pdf",
+      "source_sha256": "719d6652e0fd58cd3de3ae5be2a10b89e3633a718ecb88586dae06a51d8c89c6",
+      "page_count": 3,
+      "parameter_pages": "1,2",
+      "review_method": "text_or_ocr_plus_rendered_critical_tables",
+      "entry_material": "2524-T3(ML)",
+      "exit_material": "2099-T83",
+      "fastener": "NAS1097KE5-6",
+      "product_stack_min_mm": 3.2,
+      "product_stack_max_mm": 3.8,
+      "theoretical_stack_min_mm": 4,
+      "theoretical_stack_max_mm": 5.4,
+      "parameters": {
+        "spindle_speed": 9000,
+        "feed_rate": 900,
+        "clamp_force": 40,
+        "countersink_speed": 1500,
+        "countersink_feed": 150,
+        "air_pressure": 0.7,
+        "countersink_offset": -0.18,
+        "rivet_time": 100,
+        "rivet_torque": 10,
+        "bucking_force": 20
+      },
+      "conditions": {
+        "case_1": {
+          "index": 1,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 2.4,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 1.6,
+          "stated_total_mm": 3.4,
+          "calculated_total_mm": 4.0,
+          "layer_sum_consistent": false,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_2": {
+          "index": 2,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2,
+          "stated_total_mm": 3.8,
+          "calculated_total_mm": 4.2,
+          "layer_sum_consistent": false,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_3": {
+          "index": 3,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 3,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2,
+          "stated_total_mm": 3.6,
+          "calculated_total_mm": 5,
+          "layer_sum_consistent": false,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_4": {
+          "index": 4,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 1.6,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2.8,
+          "stated_total_mm": 3.2,
+          "calculated_total_mm": 4.4,
+          "layer_sum_consistent": false,
+          "within_product_range": true,
+          "source_page": 1
+        },
+        "case_5": {
+          "index": 5,
+          "entry_material": "2524-T3(ML)",
+          "entry_thickness_mm": 2.2,
+          "exit_material": "2099-T83",
+          "exit_thickness_mm": 2.8,
+          "stated_total_mm": 3.6,
+          "calculated_total_mm": 5.0,
+          "layer_sum_consistent": false,
+          "within_product_range": true,
+          "source_page": 1
+        }
+      },
+      "rivet_segments": {
+        "segment_01": {
+          "order": 1,
+          "kind": "strike",
+          "duration_ms": 100,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 20,
+          "source_page": 2
+        },
+        "segment_02": {
+          "order": 2,
+          "kind": "wait",
+          "duration_ms": 300,
+          "flow_channels": 0,
+          "seating_torque_pct": 14,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        },
+        "segment_03": {
+          "order": 3,
+          "kind": "strike",
+          "duration_ms": 800,
+          "flow_channels": 2,
+          "seating_torque_pct": 10,
+          "bucking_force_daN": 40,
+          "source_page": 2
+        }
+      },
+      "quality": {
+        "hole_min": 4.04,
+        "hole_max": 4.11,
+        "coaxiality_max": 0.02,
+        "tool_life": 2400,
+        "stack_min": 3.2,
+        "stack_max": 3.8,
+        "countersink_min_mm": 5.74,
+        "countersink_max_mm": 5.99,
+        "countersink_angle_deg": 100,
+        "countersink_angle_tolerance_deg": 0.5,
+        "burr_max_mm": 0.13,
+        "roughness_max_um": 1.6,
+        "head_flush_min_mm": 0,
+        "head_flush_max_mm": 0.08,
+        "shop_head_min_mm": 1.45,
+        "shop_head_diameter_min_mm": 5.56
+      },
+      "notes": {
+        "zh": "铆接时去除铆枪侧夹紧力；窝径为参考值，最终以钉头齐平度要求为准。",
+        "en": "Remove gun-side clamping force during riveting. Countersink diameter is a reference; head flushness requirements govern."
+      },
+      "issues": {
+        "issue_1": {
+          "code": "layer_sum_conflict",
+          "zh": "第1页5个工况的材料厚度之和均与“总厚度”列不符；原值及计算值分别保存，未修正原文件。",
+          "en": "All five p.1 cases have layer sums that differ from the stated totals. Both are retained without correcting the source."
+        },
+        "issue_2": {
+          "code": "nominal_range_conflict",
+          "zh": "产品厚度3.2–3.8 mm与理论范围4.0–5.4 mm不重叠，需现场核验。",
+          "en": "The 3.2–3.8 mm product range does not overlap the 4.0–5.4 mm theoretical range. Site review is required."
+        },
+        "issue_3": {
+          "code": "tool_card_extended_review",
+          "zh": "第3页刀具卡为NAS1097KE5-5及2060/2099；正文为KE5-6及2524/2099，未自动覆盖正文。",
+          "en": "The p.3 tool card lists KE5-5 and 2060/2099, unlike the main KE5-6 and 2524/2099 cases."
+        }
+      }
+    }
+  ]
+}

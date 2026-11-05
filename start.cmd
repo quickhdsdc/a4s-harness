@@ -5,4 +5,6 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
   exit /b 1
 )
 "%~dp0.venv\Scripts\python.exe" "%~dp0scripts\start-local.py" %*
-exit /b %errorlevel%
+set "startup_exit=%errorlevel%"
+if not "%startup_exit%"=="0" if "%~1"=="" pause
+exit /b %startup_exit%
