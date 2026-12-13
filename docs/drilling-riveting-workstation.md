@@ -129,6 +129,42 @@ Their standard semantic identifiers are retained. Standard metadata and publishe
 templates are available in the [official IDTA template repository](https://github.com/admin-shell-io/submodel-templates).
 No third-party standard certification is claimed.
 
+### 工作站组成关系 / Workstation bill of materials
+
+The robot type AAS references the scenario-specific BoM template
+`urn:a4s:drilling-riveting:template:HierarchicalStructuresBoM:1:1`, copied from
+IDTA 02011-1-1 with its standard semantic identifiers retained. The original
+IDTA SMT keeps its official ID in `CollectionofSMTs.aasx`; the scenario template
+uses a separate ID to avoid collisions across BaSyx startup packages.
+The workstation instance references
+`urn:a4s:drilling-riveting:sm:cell:bom:01`, instantiated from that SMT.
+Its `ArcheType` is `OneDown`: the `EntryNode` identifies the workstation asset,
+and three child `Entity` elements identify R1, R2 and the fixture. All are
+`SelfManagedEntity` nodes whose `globalAssetId` matches the corresponding AAS's
+`assetInformation.globalAssetId`. Three `HasPart` relationships point from the
+entry Entity to the child Entities; no inverse `IsPartOf` duplicates are added.
+Resolve each Entity to its independent AAS by matching this asset identity.
+
+The source is the locally supplied `IDTA 02011-1-1_Template_HSEBoM.aasx`;
+its SHA-256 and SDK compatibility conversions are recorded in
+`a4s/machines/drilling_riveting/idta_02011_1_1.source.json`.
+The original package remains unchanged. The SDK-readable copy retains template
+slots and semantic IDs, adapting the XML namespace and invalid placeholder
+reference types. The original Collection AASX is not rewritten by onboarding.
+Onboarding adds the missing SMT/instance and shell references without replacing
+existing execution, recipe, skill or capability submodels.
+
+This hierarchy describes composition. The existing workstation runtime still
+uses its configured model IDs; it does not yet discover resources through BoM.
+
+The workstation chat has a scoped system identity as this station's intelligent
+assistant. Its UI supplies the stable AAS idShort `DualRobotDrillingRivetingCell01`
+instead of an instance ID. The assistant is instructed to discover the current
+Instance AAS, follow its submodel and BoM references, and resolve child Entities
+by asset identity. Missing or ambiguous instances must be reported rather than
+guessed. This identity persists across follow-up messages and approval replies
+in the same chat connection; the selected context remains in the recorded turn.
+
 | 子模型 / Submodel | 类型 / Origin | 内容 / Content |
 | --- | --- | --- |
 | Nameplate × 4 | IDTA 02006 v3.0 | Identity, manufacturer and DEMO serial numbers |

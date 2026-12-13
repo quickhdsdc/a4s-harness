@@ -1,0 +1,10 @@
+{
+  "source_file": "IDTA 02011-1-1_Template_HSEBoM.aasx",
+  "source_sha256": "51eef8cd49a647160e2a1123f7f8d613b963197eab6c6588e01ebe5d5008e805",
+  "template_id": "https://admin-shell.io/idta/SubmodelTemplate/HierarchicalStructuresBoM/1/1",
+  "normalization": [
+    "Read AAS 3.0 XML through the SDK 2.2 AAS 3.1 adapter by changing the XML namespace in memory.",
+    "Corrected 12 template placeholder references from ModelReference with a GlobalReference first key to ExternalReference; placeholder values and all semantic identifiers remain unchanged."
+  ],
+  "original_local_copy": "data\\reference\\idta\\hsebom-1-1\\IDTA 02011-1-1_Template_HSEBoM.aasx"
+}

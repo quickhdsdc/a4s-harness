@@ -246,8 +246,8 @@ def test_boolean_input_cannot_become_a_numeric_recipe_or_revision(repo, monkeypa
 def test_chat_workstation_context_is_scoped_and_distinguishes_values():
     from a4s.server.chat import _with_context
 
-    text = _with_context("speed?", {"workstation_context": {"aas_id": CELL_ID, "language": "zh"}})
-    assert STATE_ID in text and "telemetry.spindle_speed" in text
+    text = _with_context("speed?", {"workstation_context": {"aas_id_short": "DualRobotDrillingRivetingCell01", "language": "zh"}})
+    assert "WorkcellExecution" in text and CELL_ID not in text and "telemetry.spindle_speed" in text
     assert "parameters.spindle_speed" in text and "Chinese" in text
     assert _with_context("speed?", {"workstation_context": {"aas_id": "other"}}) == "speed?"
 
@@ -263,13 +263,13 @@ def test_maintained_seed_is_sdk_readable_and_resolves_own_references():
     store = read_aas_json_file(StringIO(raw), failsafe=False)
     document = json.loads(raw)
     assert len(document["assetAdministrationShells"]) == 5
-    assert len(document["submodels"]) == 25
+    assert len(document["submodels"]) == 27
     assert len(document["conceptDescriptions"]) >= 300
     assert len(store) == sum(
         len(document[key])
         for key in ("assetAdministrationShells", "submodels", "conceptDescriptions")
     )
-    assert sum(sm["kind"] == "Template" for sm in document["submodels"]) == 7
+    assert sum(sm["kind"] == "Template" for sm in document["submodels"]) == 8
     own = {item["id"] for item in document["submodels"]}
     for shell in document["assetAdministrationShells"]:
         for r in shell["submodels"]:

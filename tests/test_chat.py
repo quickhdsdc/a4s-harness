@@ -385,7 +385,7 @@ def test_acquired_dashboard_context_uses_selected_asset_and_batch(monkeypatch):
         {
             "message": "What is the spindle speed?",
             "workstation_context": {
-                "aas_id": "urn:a4s:drilling-riveting:cell:01",
+                "aas_id_short": "DualRobotDrillingRivetingCell01",
                 "language": "en",
                 "measurements": {"mode": "recorded", "asset": "r1", "execution_id": "batch_12"},
             },
@@ -393,6 +393,41 @@ def test_acquired_dashboard_context_uses_selected_asset_and_batch(monkeypatch):
     )
     assert "/api/workstation/telemetry?asset=r1&execution_id=batch_12" in content
     assert "null latest means no acquired reading" in content
+
+
+def test_workstation_system_identity_survives_followups_and_approval(chat_app, tmp_path):
+    from a4s.kernel.prompt import build_system_prompt
+
+    client, built = chat_app([
+        RunResult("finished", "ready", 1),
+        RunResult("awaiting_operator", "Apply change?", 1),
+        RunResult("finished", "verified", 1),
+        RunResult("finished", "answer", 1),
+    ])
+    prompts = []
+    with client.websocket_connect("/ws/chat") as socket:
+        socket.send_json({"message": "hello"})
+        _collect(socket, "complete")
+        session = built["session"]
+        assert session._workstation_context is None
+        session._prompt_for = lambda instruction: build_system_prompt(
+            tmp_path / "skills", include_synopsis=False, instruction=instruction,
+            extra=chat.workstation_system_prompt(session._workstation_context),
+        )
+        built["loop"].set_system_prompt = prompts.append
+        socket.send_json({"message": "edit recipe", "workstation_context": {
+            "aas_id_short": "DualRobotDrillingRivetingCell01", "language": "zh",
+        }})
+        _collect(socket, "awaiting_input")
+        socket.send_json({"message": "Approve"})
+        _collect(socket, "complete")
+        socket.send_json({"message": "who are you?"})
+        _collect(socket, "complete")
+    assert len(prompts) == 3
+    assert all("intelligent assistant for this dual-robot" in p for p in prompts)
+    assert all("DualRobotDrillingRivetingCell01" in p for p in prompts)
+    assert all("urn:a4s:drilling-riveting:" not in p for p in prompts)
+    assert "Active workstation AAS idShort" in built["loop"].instructions[-1]
 
 
 def test_reset_clears_the_pane_and_says_it_deletes_nothing(chat_app) -> None:

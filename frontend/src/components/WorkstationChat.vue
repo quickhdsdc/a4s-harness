@@ -248,7 +248,7 @@ function send(text: string) {
     JSON.stringify({
       message: text.trim(),
       workstation_context: {
-        aas_id: "urn:a4s:drilling-riveting:cell:01",
+        aas_id_short: "DualRobotDrillingRivetingCell01",
         language: workcellLanguage.value,
         measurements: props.measurementContext,
       },

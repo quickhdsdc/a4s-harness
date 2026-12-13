@@ -99,6 +99,15 @@
               "value": "urn:a4s:drilling-riveting:template:CapabilityDescriptionProfile:1:0"
             }
           ]
+        },
+        {
+          "type": "ModelReference",
+          "keys": [
+            {
+              "type": "Submodel",
+              "value": "urn:a4s:drilling-riveting:template:HierarchicalStructuresBoM:1:1"
+            }
+          ]
         }
       ]
     },
@@ -199,6 +208,15 @@
             {
               "type": "Submodel",
               "value": "urn:a4s:drilling-riveting:sm:cell:capabilities:01"
+            }
+          ]
+        },
+        {
+          "type": "ModelReference",
+          "keys": [
+            {
+              "type": "Submodel",
+              "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
             }
           ]
         }
@@ -114122,6 +114140,979 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "idShort": "HierarchicalStructures",
+      "description": [
+        {
+          "language": "en",
+          "text": "The Submodel HierarchicalStructures identified by its semanticId. The Submodel idShort can be picked freely."
+        }
+      ],
+      "modelType": "Submodel",
+      "id": "urn:a4s:drilling-riveting:sm:cell:bom:01",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://admin-shell.io/idta/HierarchicalStructures/1/1/Submodel"
+          }
+        ]
+      },
+      "kind": "Instance",
+      "submodelElements": [
+        {
+          "idShort": "EntryNode",
+          "description": [
+            {
+              "language": "en",
+              "text": "Base entry point for the Entity tree in this Submodel, this must be a Self-managed Entity reflecting the Assets administrated in the AAS this Submodel is part of."
+            }
+          ],
+          "modelType": "Entity",
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0"
+              }
+            ]
+          },
+          "statements": [
+            {
+              "idShort": "r1",
+              "description": [
+                {
+                  "language": "zh",
+                  "text": "工作站的直属组成资源；资产标识对应其独立 AAS。"
+                },
+                {
+                  "language": "en",
+                  "text": "Direct component of the workstation; asset identity matches its independent AAS."
+                }
+              ],
+              "modelType": "Entity",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+                  }
+                ]
+              },
+              "statements": [],
+              "entityType": "SelfManagedEntity",
+              "globalAssetId": "urn:a4s:drilling-riveting:physical-demo:r1:01",
+              "specificAssetIds": [],
+              "displayName": [
+                {
+                  "language": "zh",
+                  "text": "Tool-side drilling and riveting robot (demo)"
+                },
+                {
+                  "language": "en",
+                  "text": "Tool-side drilling and riveting robot (demo)"
+                }
+              ]
+            },
+            {
+              "idShort": "HasPartR1",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Modeling of logical connections between components and sub-components. Either this or \"IsPartOf\" must be used, not both."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+                  }
+                ]
+              },
+              "first": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "r1"
+                  }
+                ]
+              }
+            },
+            {
+              "idShort": "r2",
+              "description": [
+                {
+                  "language": "zh",
+                  "text": "工作站的直属组成资源；资产标识对应其独立 AAS。"
+                },
+                {
+                  "language": "en",
+                  "text": "Direct component of the workstation; asset identity matches its independent AAS."
+                }
+              ],
+              "modelType": "Entity",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+                  }
+                ]
+              },
+              "statements": [],
+              "entityType": "SelfManagedEntity",
+              "globalAssetId": "urn:a4s:drilling-riveting:physical-demo:r2:01",
+              "specificAssetIds": [],
+              "displayName": [
+                {
+                  "language": "zh",
+                  "text": "Backing and support robot (demo)"
+                },
+                {
+                  "language": "en",
+                  "text": "Backing and support robot (demo)"
+                }
+              ]
+            },
+            {
+              "idShort": "HasPartR2",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Modeling of logical connections between components and sub-components. Either this or \"IsPartOf\" must be used, not both."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+                  }
+                ]
+              },
+              "first": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "r2"
+                  }
+                ]
+              }
+            },
+            {
+              "idShort": "fixture",
+              "description": [
+                {
+                  "language": "zh",
+                  "text": "工作站的直属组成资源；资产标识对应其独立 AAS。"
+                },
+                {
+                  "language": "en",
+                  "text": "Direct component of the workstation; asset identity matches its independent AAS."
+                }
+              ],
+              "modelType": "Entity",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+                  }
+                ]
+              },
+              "statements": [],
+              "entityType": "SelfManagedEntity",
+              "globalAssetId": "urn:a4s:drilling-riveting:physical-demo:fixture:01",
+              "specificAssetIds": [],
+              "displayName": [
+                {
+                  "language": "zh",
+                  "text": "Panel fixture and simulated metrology"
+                },
+                {
+                  "language": "en",
+                  "text": "Panel fixture and simulated metrology"
+                }
+              ]
+            },
+            {
+              "idShort": "HasPartFixture",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Modeling of logical connections between components and sub-components. Either this or \"IsPartOf\" must be used, not both."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+                  }
+                ]
+              },
+              "first": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ModelReference",
+                "keys": [
+                  {
+                    "type": "Submodel",
+                    "value": "urn:a4s:drilling-riveting:sm:cell:bom:01"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "EntryNode"
+                  },
+                  {
+                    "type": "Entity",
+                    "value": "fixture"
+                  }
+                ]
+              }
+            }
+          ],
+          "entityType": "SelfManagedEntity",
+          "globalAssetId": "urn:a4s:drilling-riveting:physical-demo:cell:01",
+          "specificAssetIds": []
+        },
+        {
+          "idShort": "ArcheType",
+          "category": "CONSTANT",
+          "description": [
+            {
+              "language": "en",
+              "text": "ArcheType of the Submodel, there are three allowed enumeration entries: 1. “Full”, 2. “OneDown” and 3. “OneUp”. "
+            }
+          ],
+          "modelType": "Property",
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/idta/HierarchicalStructures/ArcheType/1/0"
+              }
+            ]
+          },
+          "valueType": "xs:string",
+          "value": "OneDown"
+        }
+      ],
+      "displayName": [
+        {
+          "language": "zh",
+          "text": "工作站组成结构"
+        },
+        {
+          "language": "en",
+          "text": "Workstation bill of materials"
+        }
+      ]
+    },
+    {
+      "idShort": "HierarchicalStructures",
+      "description": [
+        {
+          "language": "en",
+          "text": "The Submodel HierarchicalStructures identified by its semanticId. The Submodel idShort can be picked freely."
+        }
+      ],
+      "modelType": "Submodel",
+      "id": "urn:a4s:drilling-riveting:template:HierarchicalStructuresBoM:1:1",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://admin-shell.io/idta/HierarchicalStructures/1/1/Submodel"
+          }
+        ]
+      },
+      "kind": "Template",
+      "qualifiers": [
+        {
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              }
+            ]
+          },
+          "value": "ZeroToOne",
+          "kind": "TemplateQualifier",
+          "valueType": "xs:string",
+          "type": "SMT/Cardinality"
+        },
+        {
+          "value": "True",
+          "kind": "TemplateQualifier",
+          "valueType": "xs:string",
+          "type": "EditIdShort"
+        }
+      ],
+      "submodelElements": [
+        {
+          "idShort": "EntryNode",
+          "description": [
+            {
+              "language": "en",
+              "text": "Base entry point for the Entity tree in this Submodel, this must be a Self-managed Entity reflecting the Assets administrated in the AAS this Submodel is part of."
+            }
+          ],
+          "modelType": "Entity",
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0"
+              }
+            ]
+          },
+          "qualifiers": [
+            {
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                  }
+                ]
+              },
+              "value": "One",
+              "kind": "TemplateQualifier",
+              "valueType": "xs:string",
+              "type": "SMT/Cardinality"
+            },
+            {
+              "value": "True",
+              "kind": "TemplateQualifier",
+              "valueType": "xs:string",
+              "type": "EditIdShort"
+            }
+          ],
+          "statements": [
+            {
+              "idShort": "Node",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Base entry point for the Entity tree in this Submodel, this must be a Self-managed Entity reflecting the Assets administrated in the Asset Administration Shell this Submodel is part of. The idShort of the EntryNode can be picked freely and may reflect a name of the asset."
+                }
+              ],
+              "modelType": "Entity",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+                  }
+                ]
+              },
+              "qualifiers": [
+                {
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                      }
+                    ]
+                  },
+                  "value": "OneToMany",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "SMT/Cardinality"
+                },
+                {
+                  "value": "True",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "EditIdShort"
+                }
+              ],
+              "statements": [
+                {
+                  "idShort": "Node",
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Can be a Co-managed or Self-managed entity. A Node reflects an element in the hierarchical model is set into relation with one or more defined relations. The name of a node can be picked freely but it must be unique in its hierarchical (sub-)level."
+                    }
+                  ],
+                  "modelType": "Entity",
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+                      }
+                    ]
+                  },
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                          }
+                        ]
+                      },
+                      "value": "ZeroToMany",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "SMT/Cardinality"
+                    },
+                    {
+                      "value": "True",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "EditIdShort"
+                    }
+                  ],
+                  "entityType": "SelfManagedEntity",
+                  "globalAssetId": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0",
+                  "specificAssetIds": []
+                },
+                {
+                  "idShort": "SameAs",
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Reference between two Entities in the same Submodel or across Submodels."
+                    }
+                  ],
+                  "modelType": "RelationshipElement",
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/idta/HierarchicalStructures/SameAs/1/0"
+                      }
+                    ]
+                  },
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                          }
+                        ]
+                      },
+                      "value": "ZeroToMany",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "SMT/Cardinality"
+                    },
+                    {
+                      "value": "True",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "EditIdShort"
+                    }
+                  ],
+                  "first": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  },
+                  "second": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "idShort": "IsPartOf",
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Modeling of logical connections between components and sub-components. Either this or \"HasPart\" must be used, not both."
+                    }
+                  ],
+                  "modelType": "RelationshipElement",
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/idta/HierarchicalStructures/IsPartOf/1/0"
+                      }
+                    ]
+                  },
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                          }
+                        ]
+                      },
+                      "value": "ZeroToMany",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "SMT/Cardinality"
+                    },
+                    {
+                      "value": "True",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "EditIdShort"
+                    }
+                  ],
+                  "first": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  },
+                  "second": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "idShort": "HasPart",
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Modeling of logical connections between components and sub-components. Either this or \"IsPartOf\" must be used, not both."
+                    }
+                  ],
+                  "modelType": "RelationshipElement",
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+                      }
+                    ]
+                  },
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                          }
+                        ]
+                      },
+                      "value": "ZeroToMany",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "SMT/Cardinality"
+                    },
+                    {
+                      "value": "True",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "EditIdShort"
+                    }
+                  ],
+                  "first": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  },
+                  "second": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "EMPTY"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "idShort": "BulkCount",
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "To be used if bulk components are referenced, e.g., a 10x M4x30 screw."
+                    }
+                  ],
+                  "modelType": "Property",
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/idta/HierarchicalStructures/BulkCount/1/0"
+                      }
+                    ]
+                  },
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                          }
+                        ]
+                      },
+                      "value": "ZeroToOne",
+                      "kind": "TemplateQualifier",
+                      "valueType": "xs:string",
+                      "type": "SMT/Cardinality"
+                    }
+                  ],
+                  "valueType": "xs:unsignedLong"
+                }
+              ],
+              "entityType": "SelfManagedEntity",
+              "globalAssetId": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0",
+              "specificAssetIds": []
+            },
+            {
+              "idShort": "SameAs",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Reference between two Entities in the same Submodel or across Submodels."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/SameAs/1/0"
+                  }
+                ]
+              },
+              "qualifiers": [
+                {
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                      }
+                    ]
+                  },
+                  "value": "ZeroToMany",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "SMT/Cardinality"
+                },
+                {
+                  "value": "True",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "EditIdShort"
+                }
+              ],
+              "first": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              }
+            },
+            {
+              "idShort": "IsPartOf",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Modeling of logical connections between asset and sub-asset. Either this or \"HasPart\" must be used, not both."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/IsPartOf/1/0"
+                  }
+                ]
+              },
+              "qualifiers": [
+                {
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                      }
+                    ]
+                  },
+                  "value": "ZeroToMany",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "SMT/Cardinality"
+                },
+                {
+                  "value": "True",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "EditIdShort"
+                }
+              ],
+              "first": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              }
+            },
+            {
+              "idShort": "HasPart",
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Modeling of logical connections between components and sub-components. Either this or \"IsPartOf\" must be used, not both."
+                }
+              ],
+              "modelType": "RelationshipElement",
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+                  }
+                ]
+              },
+              "qualifiers": [
+                {
+                  "semanticId": {
+                    "type": "ExternalReference",
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                      }
+                    ]
+                  },
+                  "value": "ZeroToMany",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "SMT/Cardinality"
+                },
+                {
+                  "value": "True",
+                  "kind": "TemplateQualifier",
+                  "valueType": "xs:string",
+                  "type": "EditIdShort"
+                }
+              ],
+              "first": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              },
+              "second": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "EMPTY"
+                  }
+                ]
+              }
+            }
+          ],
+          "entityType": "SelfManagedEntity",
+          "globalAssetId": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0",
+          "specificAssetIds": []
+        },
+        {
+          "idShort": "ArcheType",
+          "category": "CONSTANT",
+          "description": [
+            {
+              "language": "en",
+              "text": "ArcheType of the Submodel, there are three allowed enumeration entries: 1. “Full”, 2. “OneDown” and 3. “OneUp”. "
+            }
+          ],
+          "modelType": "Property",
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "https://admin-shell.io/idta/HierarchicalStructures/ArcheType/1/0"
+              }
+            ]
+          },
+          "qualifiers": [
+            {
+              "semanticId": {
+                "type": "ExternalReference",
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                  }
+                ]
+              },
+              "value": "One",
+              "kind": "TemplateQualifier",
+              "valueType": "xs:string",
+              "type": "SMT/Cardinality"
+            },
+            {
+              "value": "Full;OneDown;OneUp",
+              "kind": "TemplateQualifier",
+              "valueType": "xs:string",
+              "type": "FormChoices"
+            }
+          ],
+          "valueType": "xs:string"
+        }
+      ],
+      "displayName": [
+        {
+          "language": "zh",
+          "text": "钻铆工作站 BoM 模板"
+        },
+        {
+          "language": "en",
+          "text": "Drilling workstation BoM template"
         }
       ]
     }

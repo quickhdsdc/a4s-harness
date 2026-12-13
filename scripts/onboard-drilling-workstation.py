@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from a4s.aasctl.client import AasHttpError, BasyxClient, Endpoint
 from a4s.aasctl.smt import instantiate
+from a4s.machines.drilling_riveting.bom import add_bom_models
 from a4s.machines.drilling_riveting.semantics import concepts_for, domain_key, enrich, children
 from a4s.machines.drilling_riveting.standards import (
     build_capability_models,
@@ -180,11 +181,11 @@ def build_environment(client, service_url):
         + capability_concepts
         + concepts_for([sm for sm in models if sm["id"].startswith(BASE)])
     }
-    return {
+    return add_bom_models({
         "assetAdministrationShells": shells,
         "submodels": models,
         "conceptDescriptions": list(concepts.values()),
-    }
+    })
 
 
 def provision(client, environment):
@@ -418,6 +419,7 @@ def main():
             )
         else:
             environment = json.loads(seed.read_text(encoding="utf-8"))
+        add_bom_models(environment)
         if args.upgrade:
             # Use current generated extension contracts even when reusing an older seed.
             existing = {sm["id"] for sm in environment["submodels"]}

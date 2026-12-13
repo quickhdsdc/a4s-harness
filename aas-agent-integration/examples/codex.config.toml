@@ -1,0 +1,11 @@
+# Merge this section into your Codex config. Replace paths and endpoint.
+[mcp_servers.aas]
+command = "C:/path/to/aas-env/Scripts/a4s-aas-mcp.exe"
+args = ["--workspace", "C:/path/to/aas-workspace", "--allow-writes"]
+tool_timeout_sec = 180
+
+[mcp_servers.aas.env]
+A4S_AAS_ENDPOINT = "http://127.0.0.1:8081"
+A4S_AAS_SSL_VERIFY = "true"
+# A4S_SMT_ENDPOINT = "http://127.0.0.1:8082"
+# Supply A4S_AAS_TOKEN and model credentials through your local environment.

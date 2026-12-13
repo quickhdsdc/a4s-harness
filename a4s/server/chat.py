@@ -4,7 +4,7 @@ This is the exception `a4s/server/__init__.py` names. Every other route here
 imports the library and calls it; inside this one a real `AgentLoop` runs, and
 the agent reaches the repository the way it always does, through `shell` and
 `aas`. Nothing about the agent is special-cased for the web: same five tools,
-same system prompt, same ledger.
+same base system prompt with pane-scoped identity, same ledger.
 
 **The approval gate does run here, and this is the case it was built for.** The
 decision of 2026-08-27 says the gate is an agent control, and an agent is
@@ -49,6 +49,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+
+from .workstation_prompt import workstation_context, workstation_system_prompt
 
 router = APIRouter()
 _sessions = set()
@@ -145,6 +147,7 @@ class ChatSession:
         self.loop_ref: Any = None
         self._prompt_for: Any = None
         self._pending_instruction: str | None = None
+        self._workstation_context: dict | None = None
         self.ledger: Any = None
         self.approver = BrowserApprover(self)
         self.stop_event = threading.Event()
@@ -252,6 +255,7 @@ class ChatSession:
             endpoint=self.endpoint,
             instruction=instruction,
             shell=environment.shell_name,
+            extra=workstation_system_prompt(self._workstation_context),
         )
         self.loop_ref = AgentLoop(
             provider=build(model),
@@ -439,6 +443,10 @@ async def _handle(session: ChatSession, raw: str) -> None:
         session.send({'type': 'error', 'content': 'Demo MES reset is in progress. Send the instruction after it finishes.'})
         return
 
+    if "workstation_context" in frame:
+        session._workstation_context = workstation_context(frame["workstation_context"])
+    elif session._workstation_context is not None:
+        frame["workstation_context"] = session._workstation_context
     instruction = _with_context(text, frame)
     session.busy = True
     try:
@@ -466,10 +474,9 @@ async def _handle(session: ChatSession, raw: str) -> None:
 def _with_context(text: str, frame: Dict[str, Any]) -> str:
     """Fold the pane's context blocks into the instruction itself.
 
-    Into the instruction rather than into the system prompt, because the
-    instruction is what the ledger records as the user turn. Context that
-    reached the model by another route would be invisible to `a4s ledger` and
-    to a replay, and a run nobody can reconstruct is not evidence of anything.
+    The selected context is retained in the instruction recorded by the ledger.
+    Workstation identity also scopes the system prompt; its discovery label and
+    data-view context remain visible here so a replay can reconstruct the turn.
     """
     lines: List[str] = [text]
 
@@ -500,10 +507,9 @@ def _with_context(text: str, frame: Dict[str, Any]) -> str:
         )
         lines.append(f"\nShop floor: {assets or 'empty'}")
 
-    workstation = frame.get("workstation_context")
-    if isinstance(workstation, dict):
-        from ..machines.drilling_riveting.model import CELL_ID, STATE_ID, SPEC_ID, SKILLS_ID
-        if workstation.get("aas_id") == CELL_ID:
+    workstation = workstation_context(frame.get("workstation_context"))
+    if workstation is not None:
+        if workstation.get("aas_id_short"):
             language = "Chinese" if workstation.get("language") == "zh" else "English"
             measurements = workstation.get("measurements")
             if isinstance(measurements, dict) and measurements.get("mode") == "recorded":
@@ -518,9 +524,10 @@ def _with_context(text: str, frame: Dict[str, Any]) -> str:
                         "A null latest means no acquired reading; never substitute a recipe setpoint or simulated zero. "
                         "Report timestamps and live/stale/recorded status. The AAS execution telemetry below remains simulation only.")
             lines.append(
-                f"\nActive workstation: {CELL_ID}. Reply in {language}. This is an explicitly "
+                f"\nActive workstation AAS idShort: {workstation['aas_id_short']}. "
+                f"Discover its current Instance AAS and follow its submodel references. Reply in {language}. This is an explicitly "
                 "labelled simulation of a dual-robot drilling/riveting cell, not physical telemetry. "
-                f"Read current AAS values before answering. Execution submodel: {STATE_ID}; "
+                "Read current AAS values before answering. Execution submodel idShort: WorkcellExecution; "
                 "Project AAS idShorts use camelCase (e.g. spindleSpeed, profileSnapshot, "
                 "rivetSegments); HTTP JSON uses the corresponding snake_case keys. "
                 "Use actual idShort paths returned by AAS, and follow semanticId to the "
@@ -534,12 +541,12 @@ def _with_context(text: str, frame: Dict[str, Any]) -> str:
                 "is not necessarily RI-04-B; cite its actual source_file and parameter_pages. "
                 "rivet_segments contains the active editable program; profile_snapshot.rivet_segments "
                 "contains the original reference program. "
-                f"Process specification: {SPEC_ID}; it defines names, units and demo input bounds. "
+                "Process specification idShort: DrillingRivetingProcess; it defines names, units and demo input bounds. "
                 "Use profile_snapshot.parameters for selected PCD nominal values, not the legacy "
                 "base submodel's RI-04-B example values. "
-                f"Skill services: {SKILLS_ID}. Process configuration catalog: "
-                "urn:a4s:drilling-riveting:sm:configurations:01. Multimodal contracts: "
-                "urn:a4s:drilling-riveting:sm:multimodal:01. Source configurations and samples "
+                "Skill services idShort: RobotSkillServices. Process configuration catalog idShort: "
+                "ProcessConfigurationCatalog. Multimodal contracts idShort: "
+                "MultimodalDataInterfaces. Source configurations and samples "
                 f"are available read-only at {os.getenv('A4S_LOCAL_API_URL', 'http://localhost:8000').rstrip('/')}/api/workstation/data and "
                 "/api/workstation/data/samples; external database/MQTT/OPC UA adapters are reserved, "
                 "not connected. Local sample ingestion is persistent, not real-time physical telemetry. "

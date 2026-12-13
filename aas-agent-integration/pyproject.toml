@@ -1,0 +1,23 @@
+[project]
+name = "a4s-aas-agent"
+version = "0.1.0"
+description = "AAS CLI and DPP/bulk-editing skills for MCP agents"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "LicenseRef-Dachuan-Shi-NC-1.0" }
+dependencies = ["a4s-harness[aas,documents]==0.1.0", "mcp==1.30.0"]
+
+[project.scripts]
+a4s-aas-mcp = "aas_agent.server:main"
+a4s-aas-skills = "aas_agent.install:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aas_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

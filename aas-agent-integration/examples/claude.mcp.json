@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "aas": {
+      "type": "stdio",
+      "command": "C:/path/to/aas-env/Scripts/a4s-aas-mcp.exe",
+      "args": ["--workspace", "C:/path/to/aas-workspace", "--allow-writes"],
+      "env": {
+        "A4S_AAS_ENDPOINT": "http://127.0.0.1:8081",
+        "A4S_AAS_SSL_VERIFY": "true"
+      }
+    }
+  }
+}

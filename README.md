@@ -13,6 +13,13 @@ local simulation for trying the workflow without connecting equipment.
 
 If you use this work in your research, please [cite the A4S paper](#citation).
 
+For cloud development or synchronizing cloud changes back to the local checkout,
+read the [development handoff](docs/cloud-development.md): current changes,
+private-state boundaries, startup, validation limits and Git synchronization.
+
+External agents can use the separate [AAS CLI / Skills integration](aas-agent-integration/README.md)
+([中文](aas-agent-integration/README.zh-CN.md)), with an optional stdio MCP bridge.
+
 ## Use cases
 
 ### Dual-robot drilling and riveting workstation
