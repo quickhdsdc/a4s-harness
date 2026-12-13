@@ -2,7 +2,7 @@
 
 **Connect engineering context, production workflows and shopfloor operations through an AAS-centered digital twin.**
 
-A4S Harness explores how an AI agent can work with a factory digital twin:
+A4S Harness demonstrates how an AI agent can work with a factory digital twin:
 understand equipment and process requirements, inspect operating state, investigate
 anomalies, and prepare actions for human review. The **Asset Administration Shell
 (AAS) is the semantic middle layer**: it gives assets, parameters, capabilities and
@@ -27,10 +27,13 @@ resources; a BoM records their composition. The agent can inspect this semantic
 context through the existing tool interfaces. The workstation also supports
 workflow simulation, interlocks, fault recovery and execution evidence.
 
-[![Animated preview: drilling and riveting factory digital twin](docs/videos/drilling-riveting-workstation-zh-2min-preview.gif)](docs/videos/drilling-riveting-workstation-zh-2min.mp4)
+[![Animated preview: Agentic Factory Digital Twin workcell](docs/videos/drilling-riveting-workstation-en-2min-preview.gif)](docs/videos/drilling-riveting-workstation-en-2min.mp4)
 
-[Watch the workcell demo (2:00, Chinese UI and subtitles)](docs/videos/drilling-riveting-workstation-zh-2min.mp4).
-An English screen recording with a Factory Digital Twin narrative is being prepared.
+[Watch the workcell demo (2:00, English UI and subtitles)](docs/videos/drilling-riveting-workstation-en-2min.mp4)
+or the [original Chinese edition](docs/videos/drilling-riveting-workstation-zh-2min.mp4).
+The English recording shows process configuration, AAS composition, cooperative
+simulation, a simulated fault, operator recovery, execution records and a live
+agent reading the BoM.
 [Workcell setup and simulation scope](docs/drilling-riveting-workstation.md).
 
 ### 2. Shopfloor twin: Festo monitoring and reviewed response
@@ -72,10 +75,10 @@ Device and network identifiers are redacted in this public edition.
 | Operational interfaces | OPC UA signals and configured operations, MES adapters, local workflow simulation |
 | Review and evidence | Policy checks, operator approval, execution records and readback |
 
-The workcell is a **workflow simulation with a schematic twin**, rather than a
-validated robot-kinematics or physics model. Declared AAS operations do not by
-themselves establish a connection to physical equipment. The demonstrations show
-implemented workflows; they do not claim a complete factory commissioning stack.
+The workcell uses **workflow simulation with a schematic twin**. Robot kinematics,
+physics and physical commissioning require separate validation. AAS operations
+describe interfaces; physical connectivity depends on configured bindings and
+verified equipment integration.
 
 ## Start locally
 
