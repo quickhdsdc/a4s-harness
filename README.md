@@ -1,83 +1,100 @@
-# A4S Harness
+# Agentic Factory Digital Twin
 
-A4S is an agentic active AAS harness for connecting an AI agent to industrial
-assets and business systems through explicit, reviewable interfaces. The AAS
-describes assets, capabilities and bindings; OPC UA supplies live signals and
-accepts configured operations; a MES adapter provides production and
-maintenance context. The harness coordinates these systems, records its work,
-and gates consequential actions through policy and approval.
+**Connect engineering context, production workflows and shopfloor operations through an AAS-centered digital twin.**
 
-The repository includes a web interface, command line tools, AAS discovery and
-editing, OPC UA clients, MES integration points, and an Operations view with a
-local simulation for trying the workflow without connecting equipment.
+A4S Harness explores how an AI agent can work with a factory digital twin:
+understand equipment and process requirements, inspect operating state, investigate
+anomalies, and prepare actions for human review. The **Asset Administration Shell
+(AAS) is the semantic middle layer**: it gives assets, parameters, capabilities and
+interface bindings an explicit structure that both applications and agents can use.
 
-If you use this work in your research, please [cite the A4S paper](#citation).
+The demonstrations connect three parts of that workflow: a cooperative robotic
+workcell, agent-assisted shopfloor monitoring, and machine onboarding with
+AI-assisted AAS creation. They share the AAS-centered approach and show different
+engineering and operational stages.
 
-For cloud development or synchronizing cloud changes back to the local checkout,
-read the [development handoff](docs/cloud-development.md): current changes,
-private-state boundaries, startup, validation limits and Git synchronization.
+## See the digital twin in action
 
-External agents can use the separate [AAS CLI / Skills integration](aas-agent-integration/README.md)
-([中文](aas-agent-integration/README.zh-CN.md)), with an optional stdio MCP bridge.
+The animated previews link to the complete, silent videos with subtitles.
 
-## Use cases
+### 1. Factory workcell twin: dual-robot drilling and riveting
 
-### Dual-robot drilling and riveting workstation
+**Engineering context → asset structure → process simulation → agent assistance.**
 
-Configure drilling, countersinking and riveting recipes, inspect a panel workcell
-twin, and ask the existing agent about current AAS parameters and execution state.
-The bilingual workstation includes cooperative process simulation, capability-based
-scenario binding, fault recovery and persistent execution evidence.
-See the [workstation guide](docs/drilling-riveting-workstation.md) for setup,
-source provenance and the boundary between simulated data and physical equipment.
+A panel-assembly workcell brings PCD versions, material stacks, process recipes,
+two robots and a fixture into one workspace. Separate AAS instances describe the
+resources; a BoM records their composition. The agent can inspect this semantic
+context through the existing tool interfaces. The workstation also supports
+workflow simulation, interlocks, fault recovery and execution evidence.
 
-### AAS Creation for machine integration
+[![Animated preview: drilling and riveting factory digital twin](docs/videos/drilling-riveting-workstation-zh-2min-preview.gif)](docs/videos/drilling-riveting-workstation-zh-2min.mp4)
 
-Discover an asset, create its AAS from a blueprint, and enrich it with structured
-information extracted from documents. The AAS keeps machine data and interface
-bindings available to connected applications and agents.
+[Watch the workcell demo (2:00, Chinese UI and subtitles)](docs/videos/drilling-riveting-workstation-zh-2min.mp4).
+An English screen recording with a Factory Digital Twin narrative is being prepared.
+[Workcell setup and simulation scope](docs/drilling-riveting-workstation.md).
 
-Create and Edit share a standardized-template checklist. Existing submodel data
-can be matched alongside new input, with reviewed replacements and revision history. See
-[Updating an existing AAS](docs/aas-instance-updates.md) for the local workflow,
-recovery, and the maintained local BaSyx environment.
+### 2. Shopfloor twin: Festo monitoring and reviewed response
 
-[IDTA template catalog](docs/idta-template-catalog.md) records the
-latest published-template downloads, strict SDK/SML checks, backups, exclusions
-and the completed CLI verification. The promoted local configuration and
-blueprints are under [BaSyxMinimal](BaSyxMinimal/README.md).
+**Observe → investigate → approve → act → read back.**
 
-The template checklist supports keyword and version filtering and a selected-only
-view; changing filters keeps your selections. Shopfloor discovers blueprint IDs
-from the library, including newly imported device types. See
-[library discovery and instance creation](docs/blueprint-library.md) for repository
-configuration and the distinction between source blueprints and device targets.
+An agent brings AAS equipment semantics, OPC UA observations and MES context
+together to investigate an anomaly and prepare a maintenance and production
+response. Operator approval precedes the demonstrated MES writes; subsequent
+readback makes the result reviewable.
 
-[![AAS Creation demo preview](docs/videos/aas-creation-machine-integration.jpg)](docs/videos/aas-creation-machine-integration.mp4)
+[![Animated preview: Festo monitoring and agent response](docs/videos/festo-agent-monitoring-public-en-preview.gif)](docs/videos/festo-agent-monitoring-public-en.mp4)
 
-[▶ Watch the AAS Creation demo (2:39)](docs/videos/aas-creation-machine-integration.mp4)
+[Watch the Festo demo (2:10, English subtitles)](docs/videos/festo-agent-monitoring-public-en.mp4).
+Machine footage and monitoring capture were recorded separately. The labeled
+stop-for-inspection freeze-frame is an illustration, not evidence that the agent
+stopped a PLC.
 
-### Agentic Shopfloor Management
+### 3. Semantic foundation: AAS creation and machine integration
 
-An agent combines live OPC UA observations with AAS and MES context to
-investigate a shopfloor event, explain its evidence, and prepare a reviewed
-maintenance and production response.
+**Discover → onboard → extract → review → publish structured asset knowledge.**
 
-[![Agentic Shopfloor Management demo preview](docs/videos/agentic-shopfloor-management.jpg)](docs/videos/agentic-shopfloor-management.mp4)
+Discover machines in Eclipse SLM / FabOS, create an AAS from a blueprint, and enrich
+it with information extracted from machine documents. Reviewed submodels make
+engineering data available to connected factory applications and agents.
 
-[▶ Watch the Agentic Shopfloor Management demo (1:55)](docs/videos/agentic-shopfloor-management.mp4)
+[![Animated preview: AAS creation and machine integration](docs/videos/aas-creation-machine-integration-public-en-preview.gif)](docs/videos/aas-creation-machine-integration-public-en.mp4)
+
+[Watch the AAS integration demo (3:07, English subtitles)](docs/videos/aas-creation-machine-integration-public-en.mp4).
+Device and network identifiers are redacted in this public edition.
+
+## How the pieces fit together
+
+| Layer | Role in the factory digital twin |
+| --- | --- |
+| Engineering and production context | PCD profiles, recipes, asset composition, capability descriptions and MES information |
+| AAS semantic middle layer | Asset identity, submodels, units, relationships and configured interface bindings |
+| Agent and tools | Discover and read context, investigate events, propose changes and invoke permitted operations |
+| Operational interfaces | OPC UA signals and configured operations, MES adapters, local workflow simulation |
+| Review and evidence | Policy checks, operator approval, execution records and readback |
+
+The workcell is a **workflow simulation with a schematic twin**, rather than a
+validated robot-kinematics or physics model. Declared AAS operations do not by
+themselves establish a connection to physical equipment. The demonstrations show
+implemented workflows; they do not claim a complete factory commissioning stack.
 
 ## Start locally
 
-See [the tutorial](docs/tutorial.md) for setup. In brief, install the Python
-package and frontend dependencies, configure the local services, then run
-`start.cmd` on Windows. The Operations page can use its built-in simulation;
-no physical OPC UA server is needed to explore that workflow.
+Follow the [tutorial](docs/tutorial.md) to install the Python package and frontend
+dependencies and configure the local services. On Windows, run `start.cmd`.
+For the [workcell](docs/drilling-riveting-workstation.md), use `start.cmd --skip-mes`.
+Startup retains existing Docker volumes and selects a free API port when needed;
+use the URLs printed at startup. The Operations page also has a built-in simulation.
 
-For the [drilling/riveting workstation](docs/drilling-riveting-workstation.md), run
-`start.cmd --skip-mes`. The full `start.cmd` also restores configured local OpenMES
-containers and missing images while retaining Docker volumes. It chooses a free
-API port if 8000 belongs to another application; use the URLs printed at startup.
+External agents can use the separate [AAS CLI / Skills integration](aas-agent-integration/README.md)
+([中文](aas-agent-integration/README.zh-CN.md)), with an optional stdio MCP bridge.
+For cloud development and synchronization, read the [development handoff](docs/cloud-development.md).
+
+Further engineering workflows: [reviewed AAS updates](docs/aas-instance-updates.md),
+[IDTA template catalog](docs/idta-template-catalog.md),
+[blueprint discovery and instance creation](docs/blueprint-library.md), and
+[local BaSyx setup](BaSyxMinimal/README.md).
+
+If you use this work in research, please [cite the A4S paper](#citation).
 
 ## Required AAS dependency versions
 

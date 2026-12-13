@@ -1,0 +1,115 @@
+﻿1
+00:00:00,000 --> 00:00:04,500
+This demo connects AAS machine knowledge with agent-driven incident response.
+
+2
+00:00:04,500 --> 00:00:09,000
+AAS-grounded agents link fault detection, analysis and approved MES actions.
+
+3
+00:00:09,000 --> 00:00:13,500
+The Festo cell has pressing and turning stations and an order for 90 phone housings.
+
+4
+00:00:13,500 --> 00:00:18,000
+Live status and fault signals provide evidence through the AAS.
+
+5
+00:00:18,000 --> 00:00:22,500
+The agent reviews AAS data, production context and maintenance documentation.
+
+6
+00:00:22,500 --> 00:00:27,000
+After operator approval, it creates maintenance and verifies the rescheduled order.
+
+7
+00:00:27,000 --> 00:00:31,000
+Real Festo cell: workpieces move between conveying and processing stations.
+
+8
+00:00:31,000 --> 00:00:34,000
+An AAS-grounded agent links live machine knowledge with operational decisions.
+
+9
+00:00:34,000 --> 00:00:39,000
+Live OPC signals expose readiness, run state and faults through the AAS.
+
+10
+00:00:39,000 --> 00:00:44,000
+Real cell footage is paired with the agent's monitoring interface.
+
+11
+00:00:44,000 --> 00:00:48,000
+The station reports a fault; this montage illustrates a stopped-for-inspection state.
+
+12
+00:00:48,000 --> 00:00:54,000
+The fault event automatically requests analysis by the AAS-grounded agent.
+
+13
+00:00:54,000 --> 00:00:58,000
+The agent reads live signals and cross-checks equipment state and alarms.
+
+14
+00:00:58,000 --> 00:01:02,000
+AAS asset models and signal semantics guide the investigation.
+
+15
+00:01:02,000 --> 00:01:06,000
+It also checks the current production order and the operational impact.
+
+16
+00:01:06,000 --> 00:01:09,000
+Machine evidence is connected to its production context.
+
+17
+00:01:09,000 --> 00:01:13,000
+The agent summarizes the evidence and consults maintenance manuals.
+
+18
+00:01:13,000 --> 00:01:17,000
+It proposes on-site inspection and a maintenance response.
+
+19
+00:01:17,000 --> 00:01:22,000
+A maintenance window and an order adjustment form one proposed plan.
+
+20
+00:01:22,000 --> 00:01:27,000
+The operator reviews and approves the plan before MES writes are made.
+
+21
+00:01:27,000 --> 00:01:31,000
+After approval, the agent applies the maintenance and rescheduling plan.
+
+22
+00:01:31,000 --> 00:01:36,000
+Execution steps and writes remain available in the activity record.
+
+23
+00:01:36,000 --> 00:01:42,000
+Read-back checks verify the maintenance event and order changes.
+
+24
+00:01:42,000 --> 00:01:47,000
+A maintenance event is created for the press alarm and safety-circuit assessment.
+
+25
+00:01:47,000 --> 00:01:51,000
+It records the line, maintenance type and planned time window.
+
+26
+00:01:51,000 --> 00:01:54,000
+On-site personnel can use the event to carry out inspection and repair.
+
+27
+00:01:54,000 --> 00:01:59,000
+The production order is rescheduled around the maintenance window.
+
+28
+00:01:59,000 --> 00:02:04,000
+Detection, analysis, approval and execution form one traceable workflow.
+
+29
+00:02:04,000 --> 00:02:10,000
+AAS knowledge helps turn a machine fault into an actionable maintenance plan.

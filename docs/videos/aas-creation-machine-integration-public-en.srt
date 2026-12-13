@@ -1,0 +1,151 @@
+﻿1
+00:00:00,000 --> 00:00:04,500
+AI agents need a structured knowledge base about factory equipment.
+
+2
+00:00:04,500 --> 00:00:09,000
+The Asset Administration Shell (AAS) provides that foundation.
+
+3
+00:00:09,000 --> 00:00:13,500
+Scenario: two injection-moulding machines join the factory network.
+
+4
+00:00:13,500 --> 00:00:18,000
+Eclipse SLM from FabOS discovers and onboards the machines.
+
+5
+00:00:18,000 --> 00:00:22,500
+AI reads machine documents and matches their contents to submodel templates.
+
+6
+00:00:22,500 --> 00:00:27,000
+The result is a structured AAS that applications and AI agents can use.
+
+7
+00:00:27,000 --> 00:00:32,000
+The demo starts in Eclipse SLM, the device-management environment from FabOS.
+
+8
+00:00:32,000 --> 00:00:37,000
+Launch discovery with the injection-moulding machine driver.
+
+9
+00:00:37,000 --> 00:00:42,000
+The discovery job searches the network for compatible machines.
+
+10
+00:00:42,000 --> 00:00:47,000
+Two ARBURG injection-moulding machines appear in the discovery inbox.
+
+11
+00:00:47,000 --> 00:00:52,000
+Select the discovered machines and onboard them into the factory system.
+
+12
+00:00:52,000 --> 00:00:57,000
+SLM creates managed resources and their initial Asset Administration Shells.
+
+13
+00:00:57,000 --> 00:01:02,000
+The initial AAS includes Nameplate, PlatformResources and DeviceInfo submodels.
+
+14
+00:01:02,000 --> 00:01:07,000
+Next, enrich the basic AAS with technical data from manufacturer documents.
+
+15
+00:01:07,000 --> 00:01:12,000
+Choose the onboarded machine as the target AAS.
+
+16
+00:01:12,000 --> 00:01:17,000
+Select the submodel template to receive the technical data.
+
+17
+00:01:17,000 --> 00:01:21,000
+The injection-moulding template provides the target structure.
+
+18
+00:01:21,000 --> 00:01:25,000
+Upload the ARBURG manufacturer datasheet.
+
+19
+00:01:25,000 --> 00:01:30,000
+The agent reads the original PDF and extracts its technical entities.
+
+20
+00:01:30,000 --> 00:01:34,800
+The recorded extraction returns 77 properties for review.
+
+21
+00:01:34,800 --> 00:01:39,800
+Inspect the extracted values, configuration context and descriptions.
+
+22
+00:01:39,800 --> 00:01:45,000
+Next, match the extracted facts to the selected AAS structure.
+
+23
+00:01:45,000 --> 00:01:51,000
+The workflow prepares the AAS structure and retrieves candidate elements.
+
+24
+00:01:51,000 --> 00:01:57,000
+It then chooses target locations for the extracted machine properties.
+
+25
+00:01:57,000 --> 00:02:03,000
+Each source fact needs an appropriate location in the AAS model.
+
+26
+00:02:03,000 --> 00:02:09,000
+Nameplate information and technical data belong to different submodels.
+
+27
+00:02:09,000 --> 00:02:14,000
+The interface tracks the matching stage while processing continues.
+
+28
+00:02:14,000 --> 00:02:19,300
+The proposed mappings are prepared for review before values are written.
+
+29
+00:02:19,300 --> 00:02:24,800
+Review the proposed AAS elements, property types and similarity scores.
+
+30
+00:02:24,800 --> 00:02:29,800
+Adjust a mapping manually by selecting a different target property.
+
+31
+00:02:29,800 --> 00:02:33,800
+Confirm the mappings to use for AAS population.
+
+32
+00:02:33,800 --> 00:02:39,800
+Populate the target AAS with the selected machine data.
+
+33
+00:02:39,800 --> 00:02:42,800
+The recorded run applies all 67 selected values successfully.
+
+34
+00:02:42,800 --> 00:02:48,800
+Open the generated AAS in the BaSyx viewer.
+
+35
+00:02:48,800 --> 00:02:54,800
+Inspect the technical submodel and its populated property structure.
+
+36
+00:02:54,800 --> 00:02:58,800
+The source specifications are now available as structured AAS data.
+
+37
+00:02:58,800 --> 00:03:03,000
+Return to the machine integration view.
+
+38
+00:03:03,000 --> 00:03:07,333
+The machine is linked to its Nameplate, DeviceInfo and technical-data submodels.
