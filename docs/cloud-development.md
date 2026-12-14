@@ -11,7 +11,7 @@
 
 ## 本地私有状态
 
-源码同步保留 `.env`、`.env.openmes`、服务凭据、`work/` 下的记录与缓存、私有参考资料和原始录屏在本机。2026-12-14 按用户要求先发布钻铆工作站中文版、Festo 英文公开版、AAS 接入英文公开版，以及对应 GIF 和字幕；AAS 接入视频的设备与网络标识已遮挡。随后重新录制 `drilling-riveting-workstation-en-2min.mp4`，以 Agentic Factory Digital Twin 为主线，替换首页首位预览及链接，保留原中文版入口。新版来自真实英文界面、流程仿真与 Agent 只读 BoM 查询，带 IPA 标识及英文字幕，无语音。其他剪辑版本和本地剪辑工程不随本次发布。简历仅作为定位参考，不上传个人信息或简历文件。
+源码同步保留 `.env`、`.env.openmes`、服务凭据、`work/` 下的记录与缓存、私有参考资料和原始录屏在本机。2026-12-14 的当前首页首位影片为 `agentic-factory-digital-twin-world-model-en.mp4`（2:36）：重新录制关联 AgenticEngineering 运行时的真实三维 Aircraft Twin，以 “Agentic Factory Digital Twin as an Explicit Industrial World Model” 定调，AAS 为语义中心。片中包括原生 CAD、工厂 DES、机器人模型检查、MES/OPC UA 查询及审批后的虚拟技能；结尾明确标注仿真后端架构。该影片替换此前误用的 A4S 二维工作站演示入口，不能将两个运行时混为一谈。Festo 和 AAS 接入仍分别使用英文公开版；设备、网络及案例标识均按公开范围处理。公开文件仅为最终影片、字幕、海报和 GIF，带 IPA 标识，无语音；剪辑工程、运行配置、私有源文档和简历不发布。
 
 云端需配置自己的模型、AAS 与 MES Secrets，不从本机配置复制凭据到仓库。根目录 `.env.example` 仅说明变量名。`VITE_*` 会进入浏览器，只放可公开的接口地址和前端配置。Docker 卷、模型会话、ledger 与演示运行状态通过受控渠道另行管理，Git 不同步这些内容。
 
