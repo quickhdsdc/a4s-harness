@@ -1,0 +1,91 @@
+﻿1
+00:00:00,000 --> 00:00:06,000
+Agentic Factory Digital Twin as an Explicit Industrial World Model.
+
+2
+00:00:06,000 --> 00:00:13,000
+The Asset Administration Shell (AAS) provides shared semantics and discoverable interfaces.
+
+3
+00:00:13,000 --> 00:00:20,000
+Explicit state, constraints and simulation services connect engineering, production and equipment.
+
+4
+00:00:20,000 --> 00:00:26,000
+The AAS makes assets, units, relationships and service interfaces explicit.
+
+5
+00:00:26,000 --> 00:00:32,000
+The agent discovers engineering context through these shared semantics.
+
+6
+00:00:32,000 --> 00:00:38,000
+A Production Control Document (PCD) provides revisions, applicability and process settings.
+
+7
+00:00:38,000 --> 00:00:44,000
+Systems Modeling Language (SysML) requirements connect those settings to engineering checks.
+
+8
+00:00:44,000 --> 00:00:50,000
+Computer-Aided Design (CAD) links drawing constraints to a checked three-dimensional (3D) model.
+
+9
+00:00:50,000 --> 00:00:56,000
+The native model and its engineering identity remain linked through the AAS.
+
+10
+00:00:56,000 --> 00:01:04,000
+Discrete-Event Simulation (DES) evaluates factory queues, resources, throughput and bottlenecks.
+
+11
+00:01:04,000 --> 00:01:10,000
+Compare production output and Overall Equipment Effectiveness (OEE) with the baseline.
+
+12
+00:01:10,000 --> 00:01:16,000
+The agent varies fixture count and air-supply Mean Time Between Failures (MTBF).
+
+13
+00:01:16,000 --> 00:01:23,000
+Universal Scene Description (USD) and Unified Robot Description Format (URDF) connect robot assets to simulation.
+
+14
+00:01:23,000 --> 00:01:30,000
+Robot-level models combine Inverse Kinematics (IK) with Multibody System (MBS) simulation interfaces.
+
+15
+00:01:30,000 --> 00:01:38,000
+A Manufacturing Execution System (MES) supplies production context and order progress.
+
+16
+00:01:38,000 --> 00:01:46,000
+Open Platform Communications Unified Architecture (OPC UA) supplies typed runtime observations.
+
+17
+00:01:46,000 --> 00:01:54,000
+The agent links anomalies to asset semantics, maintenance knowledge and recovery guidance.
+
+18
+00:01:54,000 --> 00:02:00,000
+Safety-relevant skill invocations retain operator approval before execution.
+
+19
+00:02:00,000 --> 00:02:07,000
+Agents automate model construction, parameter optimization and calibration through explicit engineering tools.
+
+20
+00:02:07,000 --> 00:02:14,000
+NVIDIA Omniverse and Isaac Sim connect shared scenes to robot-simulation workflows.
+
+21
+00:02:14,000 --> 00:02:22,000
+Open Universal Scene Description (OpenUSD) supports portable scenes across simulation backends.
+
+22
+00:02:22,000 --> 00:02:30,000
+Newton, built on NVIDIA Warp and OpenUSD, provides extensible robot and contact physics.
+
+23
+00:02:30,000 --> 00:02:36,000
+AAS-centered world models connect engineering state, simulation alternatives and reviewed actions.

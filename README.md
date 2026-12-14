@@ -1,40 +1,44 @@
 # Agentic Factory Digital Twin
 
-**Connect engineering context, production workflows and shopfloor operations through an AAS-centered digital twin.**
+**An Explicit Industrial World Model centered on the Asset Administration Shell.**
 
-A4S Harness demonstrates how an AI agent can work with a factory digital twin:
-understand equipment and process requirements, inspect operating state, investigate
-anomalies, and prepare actions for human review. The **Asset Administration Shell
-(AAS) is the semantic middle layer**: it gives assets, parameters, capabilities and
-interface bindings an explicit structure that both applications and agents can use.
+A4S Harness provides the agent and operational foundation for an explicit factory
+digital twin: inspect engineering context and operating state, invoke simulation
+services, investigate anomalies, and prepare actions for human review. The **Asset
+Administration Shell (AAS) is the semantic middle layer**: asset identities, units,
+relationships, constraints and discoverable interfaces give applications and agents
+a shared engineering context. Domain systems retain their own data and solvers.
 
-The demonstrations connect three parts of that workflow: a cooperative robotic
-workcell, agent-assisted shopfloor monitoring, and machine onboarding with
-AI-assisted AAS creation. They share the AAS-centered approach and show different
-engineering and operational stages.
+The flagship film combines this foundation with the associated engineering runtime.
+The three demonstrations cover a factory workcell world model, agent-assisted
+shopfloor monitoring, and machine onboarding with AI-assisted AAS creation.
 
 ## See the digital twin in action
 
 The animated previews link to the complete, silent videos with subtitles.
 
-### 1. Factory workcell twin: dual-robot drilling and riveting
+### 1. Agentic Factory Digital Twin as an Explicit Industrial World Model
 
-**Engineering context → asset structure → process simulation → agent assistance.**
+**AAS semantics → explicit engineering models → multi-level simulation → reviewed actions.**
 
-A panel-assembly workcell brings PCD versions, material stacks, process recipes,
-two robots and a fixture into one workspace. Separate AAS instances describe the
-resources; a BoM records their composition. The agent can inspect this semantic
-context through the existing tool interfaces. The workstation also supports
-workflow simulation, interlocks, fault recovery and execution evidence.
+A generic Aircraft panel-assembly cell connects process documents, requirements,
+native CAD geometry, asset composition and operating state through the AAS.
+System-level discrete-event simulation evaluates resources, throughput and
+disturbances; robot-level models connect kinematics and multibody simulation
+interfaces. The agent discovers these services through semantic interfaces and
+uses the same context for production queries, fault explanations and approved
+virtual skills. Model construction, parameter optimization and calibration form
+the architecture's engineering loop.
 
-[![Animated preview: Agentic Factory Digital Twin workcell](docs/videos/drilling-riveting-workstation-en-2min-preview.gif)](docs/videos/drilling-riveting-workstation-en-2min.mp4)
+[![Animated preview: Explicit Industrial World Model](docs/videos/agentic-factory-digital-twin-world-model-en-preview.gif)](docs/videos/agentic-factory-digital-twin-world-model-en.mp4)
 
-[Watch the workcell demo (2:00, English UI and subtitles)](docs/videos/drilling-riveting-workstation-en-2min.mp4)
-or the [original Chinese edition](docs/videos/drilling-riveting-workstation-zh-2min.mp4).
-The English recording shows process configuration, AAS composition, cooperative
-simulation, a simulated fault, operator recovery, execution records and a live
-agent reading the BoM.
-[Workcell setup and simulation scope](docs/drilling-riveting-workstation.md).
+[Watch the factory twin film (2:36, English UI and subtitles)](docs/videos/agentic-factory-digital-twin-world-model-en.mp4).
+Fresh recordings show native CAD, real agent tool calls, factory simulation,
+robot-model checks, production and device queries, and reviewed virtual execution.
+The closing simulation architecture places OpenUSD, NVIDIA Omniverse / Isaac Sim
+and Warp / Newton around explicit model interfaces. See the
+[NVIDIA Newton architecture](https://developer.nvidia.com/newton-physics).
+All case and document identities in this edition use generic Aircraft identifiers.
 
 ### 2. Shopfloor twin: Festo monitoring and reviewed response
 
@@ -75,10 +79,11 @@ Device and network identifiers are redacted in this public edition.
 | Operational interfaces | OPC UA signals and configured operations, MES adapters, local workflow simulation |
 | Review and evidence | Policy checks, operator approval, execution records and readback |
 
-The workcell uses **workflow simulation with a schematic twin**. Robot kinematics,
-physics and physical commissioning require separate validation. AAS operations
-describe interfaces; physical connectivity depends on configured bindings and
-verified equipment integration.
+Models, numerical backends and the agent have distinct responsibilities. The
+film's simulation results retain their source and units; physical connectivity
+depends on configured bindings and verified equipment integration. The standalone
+[harness workstation](docs/drilling-riveting-workstation.md) also offers a lighter
+workflow simulation for exploring process recipes and asset composition.
 
 ## Start locally
 
