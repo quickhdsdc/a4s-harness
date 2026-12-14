@@ -13,7 +13,7 @@ SKILLS_ID = BASE + "sm:skills:01"
 SCENARIO_ID = BASE + "sm:scenario:01"
 PROFILE_ID = BASE + "sm:configurations:01"
 DATA_ID = BASE + "sm:multimodal:01"
-SOURCE = "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+SOURCE = "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
 
 # The nominal column is transcribed from the supplied PCD. Bounds are demo input
 # validation only: the PCD does not declare adjustable operating envelopes.

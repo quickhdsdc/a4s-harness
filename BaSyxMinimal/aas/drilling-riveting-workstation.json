@@ -498,7 +498,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -570,7 +570,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -642,7 +642,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -714,7 +714,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -786,7 +786,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -858,7 +858,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -930,7 +930,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -1002,7 +1002,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -1074,7 +1074,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -1146,7 +1146,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -1369,7 +1369,7 @@
               "modelType": "Property",
               "idShort": "document",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -6459,7 +6459,7 @@
               "modelType": "Property",
               "idShort": "document",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -6484,7 +6484,7 @@
               "modelType": "Property",
               "idShort": "documentHeading",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -6534,7 +6534,7 @@
               "modelType": "Property",
               "idShort": "sourceFile",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B.pdf",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B.pdf",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -10877,7 +10877,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -10902,7 +10902,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -10952,7 +10952,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -14777,7 +14777,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -14802,7 +14802,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -14852,7 +14852,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -18576,7 +18576,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -18601,7 +18601,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -18651,7 +18651,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -21000,7 +21000,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -21025,7 +21025,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -21075,7 +21075,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -23800,7 +23800,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-05-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-05-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -23825,7 +23825,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-RI-05-D",
+                  "value": "PCD-AIRCRAFT-RI-05-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -23875,7 +23875,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-05-D.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-05-D.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -27026,7 +27026,7 @@
                           "modelType": "Property",
                           "idShort": "zh",
                           "valueType": "xs:string",
-                          "value": "文件名含 KUKA，首页标题为 PCD-C919-KE5-RI-05-D；两者均保留。",
+                          "value": "文件名含 KUKA，首页标题为 PCD-AIRCRAFT-RI-05-D；两者均保留。",
                           "semanticId": {
                             "type": "ExternalReference",
                             "keys": [
@@ -27250,7 +27250,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -27275,7 +27275,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -27325,7 +27325,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -29775,7 +29775,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -29800,7 +29800,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -29850,7 +29850,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -35325,7 +35325,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -35350,7 +35350,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -35400,7 +35400,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -41425,7 +41425,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -41450,7 +41450,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -41500,7 +41500,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -54389,7 +54389,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54461,7 +54461,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54533,7 +54533,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54605,7 +54605,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54677,7 +54677,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54749,7 +54749,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54821,7 +54821,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54893,7 +54893,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -54965,7 +54965,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -55037,7 +55037,7 @@
                 {
                   "type": "source",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1"
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1"
                 },
                 {
                   "type": "boundsSource",
@@ -55260,7 +55260,7 @@
               "modelType": "Property",
               "idShort": "document",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B, p.1",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B, p.1",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -61036,7 +61036,7 @@
               "modelType": "Property",
               "idShort": "document",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -61061,7 +61061,7 @@
               "modelType": "Property",
               "idShort": "documentHeading",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -61111,7 +61111,7 @@
               "modelType": "Property",
               "idShort": "sourceFile",
               "valueType": "xs:string",
-              "value": "PCD-C919-KE5-KUKA-RI-04-B.pdf",
+              "value": "PCD-AIRCRAFT-KUKA-RI-04-B.pdf",
               "semanticId": {
                 "type": "ExternalReference",
                 "keys": [
@@ -65454,7 +65454,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -65479,7 +65479,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -65529,7 +65529,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-01-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-01-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -69354,7 +69354,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -69379,7 +69379,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -69429,7 +69429,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-02-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-02-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -73153,7 +73153,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -73178,7 +73178,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -73228,7 +73228,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-03-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-03-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -75577,7 +75577,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -75602,7 +75602,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -75652,7 +75652,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-04-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-04-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -78377,7 +78377,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-05-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-05-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -78402,7 +78402,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-RI-05-D",
+                  "value": "PCD-AIRCRAFT-RI-05-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -78452,7 +78452,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-05-D.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-05-D.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -81603,7 +81603,7 @@
                           "modelType": "Property",
                           "idShort": "zh",
                           "valueType": "xs:string",
-                          "value": "文件名含 KUKA，首页标题为 PCD-C919-KE5-RI-05-D；两者均保留。",
+                          "value": "文件名含 KUKA，首页标题为 PCD-AIRCRAFT-RI-05-D；两者均保留。",
                           "semanticId": {
                             "type": "ExternalReference",
                             "keys": [
@@ -81827,7 +81827,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -81852,7 +81852,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -81902,7 +81902,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-06-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-06-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -84352,7 +84352,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -84377,7 +84377,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -84427,7 +84427,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-07-C.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-07-C.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -89902,7 +89902,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -89927,7 +89927,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -89977,7 +89977,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-08-D.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-08-D.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -96002,7 +96002,7 @@
                   "modelType": "Property",
                   "idShort": "document",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -96027,7 +96027,7 @@
                   "modelType": "Property",
                   "idShort": "documentHeading",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [
@@ -96077,7 +96077,7 @@
                   "modelType": "Property",
                   "idShort": "sourceFile",
                   "valueType": "xs:string",
-                  "value": "PCD-C919-KE5-KUKA-RI-09-B.pdf",
+                  "value": "PCD-AIRCRAFT-KUKA-RI-09-B.pdf",
                   "semanticId": {
                     "type": "ExternalReference",
                     "keys": [

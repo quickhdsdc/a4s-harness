@@ -78,7 +78,7 @@ checks the stage and interlocks before invocation and records the skill in evide
 
 ## 参数依据与边界 / Provenance and limits
 
-下表是最初默认配置 `PCD-C919-KE5-KUKA-RI-04-B.pdf` 第 1 页的参考值，已进行原 PDF 渲染核对。
+下表是最初默认配置 `PCD-AIRCRAFT-KUKA-RI-04-B.pdf` 第 1 页的参考值，已进行原 PDF 渲染核对。
 当前版本还支持全部九份 PCD，见后文“PCD 解析与配置建模”。
 原资料保留在用户指定目录，没有复制到公开源代码目录。
 
